@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Довідка та політика конфіденційності — KVANT</title>
+  <style>
+    :root { --red:#a20a27; --ink:#202124; --muted:#777; --line:#e5e3de; --paper:#faf9f7; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.5 "Segoe UI",Arial,sans-serif; }
+    a { color:inherit; }
+    .topbar { min-height:54px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; padding:8px 24px; background:#fff; border-bottom:1px solid #eceae6; }
+    .back,.settings { font-size:12px; text-decoration:none; }
+    .back:hover,.settings:hover { color:var(--red); }
+    .brand { display:flex; align-items:center; gap:8px; font:700 14px Georgia,serif; text-decoration:none; }
+    .brand-mark { width:22px; height:22px; display:grid; place-items:center; background:var(--red); color:#fff; }
+    .settings { justify-self:end; }
+    main { max-width:1120px; margin:auto; padding:26px 20px 36px; }
+    .heading { position:relative; margin-bottom:22px; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; }
+    h1 { margin:0 0 6px; font-size:clamp(24px,3vw,32px); line-height:1.2; }
+    .heading p { max-width:660px; margin:0; color:var(--muted); font-size:13px; }
+    .updated { position:absolute; right:0; bottom:0; padding:4px 8px; border-radius:3px; background:#eee; color:#555; font-size:10px; }
+    .layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:18px; align-items:start; }
+    .sidebar { display:grid; gap:12px; }
+    .menu,.support,.panel,.info-card { border:1px solid var(--line); border-radius:6px; background:#fff; }
+    .menu { padding:7px; background:#f4f3f1; }
+    .menu a { display:block; padding:8px 10px; border-radius:4px; color:#333; font-size:12px; text-decoration:none; }
+    .menu .help-tab { width:100%; min-height:32px; border:0; border-radius:4px; background:transparent; color:#333; padding:7px 10px; text-align:left; font:inherit; font-size:12px; cursor:pointer; }
+    .menu .help-tab + .help-tab { margin-top:2px; }
+    .menu .help-tab:hover,.menu .help-tab.active { background:#fff; color:var(--red); }
+    .menu .help-tab.active { font-weight:700; }
+    [hidden] { display:none!important; }
+    .menu a:hover,.menu a[aria-current="location"] { background:#fff; color:var(--red); font-weight:700; }
+    .support { padding:14px; }
+    .support h2 { margin:0 0 4px; font:600 15px "Segoe UI",Arial,sans-serif; }
+    .support p { margin:0 0 8px; color:var(--muted); font-size:11px; }
+    .support a { color:var(--red); font-size:12px; font-weight:700; text-decoration:none; }
+    .support small { display:block; margin-top:5px; color:var(--muted); font-size:10px; line-height:1.7; }
+    .support small a { font-size:10px; font-weight:400; }
+    .support-status { display:flex; align-items:center; gap:6px; margin-top:10px; color:#555; font-size:10px; }
+    .support-status::before { width:7px; height:7px; flex:none; border-radius:50%; background:#aaa; content:""; }
+    .support-status[data-open="true"]::before { background:#21834a; }
+    .content { display:grid; gap:14px; }
+    .info-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .info-card { min-height:86px; padding:12px; }
+    .info-icon { color:var(--red); font-size:15px; }
+    .info-card strong { display:block; font-size:12px; }
+    .info-card p { margin:2px 0 0; color:var(--muted); font-size:11px; line-height:1.4; }
+    .panel { padding:16px; }
+    .panel h2 { margin:0 0 10px; font-size:19px; }
+    details { border-top:1px solid #efeeeb; }
+    details:first-of-type { border-top:0; }
+    summary { position:relative; padding:10px 22px 10px 0; cursor:pointer; list-style:none; font-size:12px; font-weight:600; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"⌄"; position:absolute; right:2px; color:var(--red); }
+    details[open] summary::after { content:"⌃"; }
+    details p { margin:0 0 10px; color:var(--muted); font-size:11px; }
+    .policy { position:relative; }
+    .version { position:absolute; top:14px; right:14px; padding:2px 7px; border-radius:3px; background:#eee; color:#555; font-size:9px; }
+    .policy h2 { padding-right:40px; }
+    .policy-item { padding:9px 0; border-top:1px solid #efeeeb; }
+    .policy-item:first-of-type { border-top:0; }
+    .policy-item h3 { margin:0 0 2px; font-size:12px; }
+    .policy-item p { max-width:760px; margin:0; color:var(--muted); font-size:11px; }
+    footer { min-height:42px; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px max(20px,calc((100vw - 1120px)/2)); border-top:1px solid #eceae6; background:#fff; color:#777; font-size:10px; }
+    footer a { color:#555; text-decoration:none; }
+    footer a:hover { color:var(--red); }
+    @media(max-width:680px) { .topbar { grid-template-columns:1fr auto; padding-inline:12px; } .brand { grid-column:1/-1; grid-row:1; justify-self:center; } .back,.settings { grid-row:2; } main { padding:20px 12px 26px; } .heading { padding-bottom:24px; } .updated { left:0; right:auto; bottom:0; } .layout { grid-template-columns:1fr; } .info-grid { grid-template-columns:1fr; } .info-card { min-height:0; } footer { align-items:flex-start; flex-direction:column; padding-inline:12px; } }
+  </style>
+  <script src="Language.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="back" href="Home.page.html">← До каталогу</a><a class="brand" href="Home.page.html"><span class="brand-mark">K</span> KVANT · Довідка та політика</a><a class="settings" href="Profile.page.html">⚙ Налаштування</a></header>
+  <main>
+    <section class="heading"><h1>Довідка та політика конфіденційності</h1><p>Відповіді на часті питання про доставку, виїзд майстра та прозорі правила обробки даних.</p><span class="updated">Оновлено: 20.12.2026</span></section>
+    <div class="layout">
+      <aside class="sidebar">
+        <nav class="menu" aria-label="Розділи довідки"><a href="#faq">Довідка та сервіс (FAQ)</a><a href="#delivery">Доставка, гарантія та повернення</a><a href="#privacy">Політика конфіденційності</a><a href="Booking.page.html">Запис на виїзд майстра ↗</a></nav>
+        <section class="support"><h2>Служба підтримки</h2><p>Допоможемо з вибором техніки, статусом посилки або перенесенням візиту майстра.</p><a href="tel:+380442345678">+380 44 234 56 78</a><small>support@kvant.ua · @kvant_support<br>Пн–Сб · 09:00–20:00</small></section>
+      </aside>
+      <div class="content">
+        <section class="info-grid" id="delivery" aria-label="Умови замовлення"><article class="info-card"><span class="info-icon" aria-hidden="true">▣</span><strong>Доставка 1–2 дні</strong><p>Новою Поштою або кур’єром по Києву.</p></article><article class="info-card"><span class="info-icon" aria-hidden="true">◉</span><strong>Гарантія 24 міс</strong><p>Офіційне обслуговування та заміна.</p></article><article class="info-card"><span class="info-icon" aria-hidden="true">▣</span><strong>Повернення 14 днів</strong><p>Швидке повернення коштів на картку.</p></article></section>
+        <section class="panel" id="faq"><h2>Часті питання</h2><details open><summary>Як підготувати робоче місце до візиту майстра?</summary><p>Для калібрування достатньо увімкнути монітор за 20 хвилин до приїзду інженера. Для монтажу та кабель-менеджменту забезпечте вільний доступ до робочої зони та розеток.</p></details><details><summary>Чи можна замовити послугу окремо від купівлі товарів?</summary><p>Так. Виїзд майстра, монтаж і калібрування можна замовити окремо через сторінку запису.</p></details><details><summary>Як повернути або обміняти товар?</summary><p>Зверніться до підтримки протягом 14 днів після отримання. Збережіть комплектність товару та документ про покупку.</p></details></section>
+        <section class="panel policy" id="privacy"><span class="version">v2.1</span><h2>Політика конфіденційності KVANT</h2><article class="policy-item"><h3>1. Персональні дані, які ми обробляємо</h3><p>Ми збираємо лише дані, необхідні для виконання замовлень та сервісних візитів: ім’я та прізвище, номер телефону, email, відділення Нової Пошти, адресу виїзду в Києві та зазначену вами конфігурацію робочого простору.</p></article><article class="policy-item"><h3>2. Використання та зберігання даних</h3><p>Інформація використовується для логістики, узгодження часу візиту майстра, гарантійного обслуговування та повідомлень про статус замовлення. Ми не передаємо контакти стороннім рекламним мережам.</p></article><article class="policy-item"><h3>3. Платіжна безпека</h3><p>Оплата картками Visa та Mastercard захищена протоколом TLS та токенізацією платіжного провайдера. KVANT не зберігає повний номер картки; останні 4 цифри потрібні лише для зручності повторних покупок.</p></article><article class="policy-item"><h3>4. Керування та видалення даних</h3><p>Ви можете змінити профіль, вимкнути маркетингові розсилки або повністю видалити акаунт у налаштуваннях профілю чи звернувшись на privacy@kvant.ua.</p></article></section>
+      </div>
+    </div>
+  </main>
+  <footer><span>KVANT — Концепт-стор техніки та сервісу робочих просторів</span><a href="Home.page.html">© 2026 KVANT · Київ, вул. Рейтарська</a></footer>
+  <script>
+    const helpMenu = document.querySelector('.menu');
+    const menuLinks = [...helpMenu.querySelectorAll('a[href^="#"]')];
+    const helpSections = menuLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveSection(id) {
+      menuLinks.forEach((link) => {
+        const active = link.hash === `#${id}`;
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    const initialSection = window.location.hash.slice(1);
+    setActiveSection(helpSections.some((section) => section.id === initialSection) ? initialSection : 'faq');
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      }, { rootMargin: '-18% 0px -58% 0px', threshold: [0, 0.25, 0.5, 0.75] });
+      helpSections.forEach((section) => sectionObserver.observe(section));
+    }
+    menuLinks.forEach((link) => link.addEventListener('click', () => setActiveSection(link.hash.slice(1))));
+
+    const contactDetails = document.querySelector('.support small');
+    contactDetails.innerHTML = '<a href="mailto:support@kvant.ua">support@kvant.ua</a> · <a href="https://t.me/kvant_support" target="_blank" rel="noopener noreferrer">@kvant_support</a><br>Пн–Сб · 09:00–20:00';
+    const supportStatus = document.createElement('div');
+    supportStatus.className = 'support-status';
+    supportStatus.setAttribute('aria-live', 'polite');
+    contactDetails.after(supportStatus);
+
+    function updateSupportStatus() {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Kyiv', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(new Date()).reduce((result, part) => ({ ...result, [part.type]: part.value }), {});
+      const minutes = Number(parts.hour) * 60 + Number(parts.minute);
+      const open = parts.weekday !== 'Sun' && minutes >= 540 && minutes < 1200;
+      supportStatus.dataset.open = String(open);
+      supportStatus.textContent = open ? 'Підтримка зараз на зв’язку' : 'Підтримка зараз не працює';
+    }
+    updateSupportStatus();
+    window.setInterval(updateSupportStatus, 60000);
+  </script>
+  <script>
+    const helpTabs = [...document.querySelectorAll('.menu a[href^="#"]')].map((link) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'help-tab';
+      tab.dataset.helpTab = link.hash.slice(1);
+      tab.textContent = link.textContent;
+      tab.setAttribute('aria-controls', link.hash.slice(1));
+      tab.setAttribute('aria-pressed', 'false');
+      link.replaceWith(tab);
+      return tab;
+    });
+    const helpPanels = [...document.querySelectorAll('#delivery, #faq, #privacy')];
+    const allTab = document.createElement('button');
+    allTab.type = 'button';
+    allTab.className = 'help-tab';
+    allTab.dataset.helpTab = 'all';
+    allTab.textContent = 'Уся інформація';
+    allTab.setAttribute('aria-controls', 'delivery faq privacy');
+    allTab.setAttribute('aria-pressed', 'false');
+    document.querySelector('.menu').prepend(allTab);
+    helpTabs.unshift(allTab);
+
+    function showHelpPanel(name) {
+      helpTabs.forEach((tab) => {
+        const active = tab.dataset.helpTab === name;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
+      helpPanels.forEach((panel) => { panel.hidden = name !== 'all' && panel.id !== name; });
+    }
+
+    helpTabs.forEach((tab) => tab.addEventListener('click', () => showHelpPanel(tab.dataset.helpTab)));
+    const initialTab = window.location.hash.slice(1);
+    showHelpPanel(helpTabs.some((tab) => tab.dataset.helpTab === initialTab) ? initialTab : 'all');
+  </script>
+</body>
+</html>

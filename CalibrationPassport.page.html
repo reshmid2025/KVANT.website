@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVANT — Паспорт калібрування</title>
+  <style>
+    :root { --red:#a20a27; --ink:#202124; --muted:#687080; --line:#e1dfda; --page:#f7f7f5; }
+    * { box-sizing:border-box; min-width:0; }
+    html { scroll-padding-top:64px; }
+    body { margin:0; padding-top:54px; background:var(--page); color:var(--ink); font:12px "Segoe UI",Arial,sans-serif; }
+    a { color:inherit; }
+    .topbar { position:fixed; top:0; left:0; right:0; z-index:50; width:100%; height:54px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 24px; border-bottom:1px solid #eceae6; background:#fff; }
+    .back,.book { color:var(--red); text-decoration:none; font-size:11px; }
+    .brand { display:flex; align-items:center; gap:8px; font-family:Georgia,"Times New Roman",serif; font-weight:700; }
+    .brand-mark { width:21px; height:21px; display:grid; place-items:center; background:var(--red); color:#fff; }
+    main { max-width:1120px; margin:0 auto; padding:18px 20px 40px; }
+    .page-heading { padding-bottom:14px; border-bottom:1px solid var(--line); }
+    h1 { margin:0; font:700 24px/1.2 Georgia,"Times New Roman",serif; }
+    .page-heading p { max-width:620px; margin:5px 0 0; color:var(--muted); line-height:1.5; }
+    .passport-grid { display:none; grid-template-columns:minmax(190px,280px) minmax(0,1fr); gap:16px; margin-top:16px; }
+    .passport-grid.ready { display:grid; }
+    .device-list,.device-card,.profile-card,.history-card,.notice { border:1px solid var(--line); border-radius:7px; background:#fff; }
+    .device-list { align-self:start; padding:12px; }
+    .device-list h2,.history-card h2 { margin:0 0 10px; font:700 13px Georgia,"Times New Roman",serif; }
+    .device-choice { width:100%; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:7px; padding:10px; border:1px solid var(--line); border-radius:5px; background:#fff; text-align:left; cursor:pointer; }
+    .device-choice[aria-pressed="true"] { border-color:var(--red); background:#faf7f7; }
+    .device-choice span { display:grid; gap:4px; overflow-wrap:anywhere; }
+    .device-choice small,.device-meta { color:var(--muted); font-size:9px; }
+    .device-choice b { flex:none; color:#087b5a; font-size:9px; }
+    .report-column { display:grid; align-content:start; gap:12px; }
+    .device-card { padding:14px; }
+    .device-head { display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid #eee; }
+    .device-image { width:44px; height:44px; flex:none; border-radius:5px; object-fit:cover; background:#f1f0ed; }
+    .device-head h2 { margin:0 0 4px; font-size:15px; }
+    .badge { margin-left:auto; padding:5px 8px; border-radius:4px; background:#087b5a; color:#fff; font-size:9px; font-weight:700; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:10px; }
+    .metric { padding:9px; border-radius:5px; background:#f5f4f2; }
+    .metric span { display:block; color:var(--muted); font-size:9px; }
+    .metric strong { display:block; margin-top:3px; font-size:13px; }
+    .profile-card { display:flex; align-items:center; gap:10px; padding:12px; }
+    .profile-icon { width:30px; height:30px; flex:none; display:grid; place-items:center; border-radius:4px; background:#dceaf0; }
+    .profile-copy { flex:1; overflow-wrap:anywhere; }
+    .profile-copy strong,.profile-copy small { display:block; }
+    .profile-copy small { margin-top:3px; color:var(--muted); font-size:9px; }
+    .passport-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+    .passport-actions button { padding:7px 9px; border:1px solid #d8aab3; border-radius:4px; background:#fff; color:var(--red); font-size:9px; cursor:pointer; }
+    .passport-actions button:disabled { opacity:.55; cursor:not-allowed; }
+    .history-card { padding:12px; }
+    .history-row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid #eee; }
+    .history-row div { overflow-wrap:anywhere; }
+    .history-row small { display:block; margin-top:3px; color:var(--muted); }
+    .history-row time { flex:none; color:var(--red); font-size:9px; }
+    .notice { margin-top:12px; padding:10px 12px; color:var(--muted); font-size:10px; line-height:1.45; }
+    @media (max-width:640px) { .topbar { padding:0 12px; } .passport-grid { grid-template-columns:1fr; } .device-list { order:1; } .report-column { order:2; } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:420px) { .brand { font-size:10px; } .back,.book { font-size:9px; } .profile-card { align-items:flex-start; flex-wrap:wrap; } .profile-card a { margin-left:40px; } }
+  </style>
+  <script src="Auth.js"></script>
+  <script src="Language.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="Orders.page.html">← До історії замовлень</a>
+    <div class="brand"><span class="brand-mark">K</span><span>KVANT · Паспорт калібрування</span></div>
+    <a class="book" href="Booking.page.html#service=monitor-calibration">Записатися до майстра</a>
+  </header>
+  <main>
+    <section class="page-heading">
+        <h1>Паспорт калібрування монітора</h1>
+      <p id="passport-subtitle">Персональний звіт калібрування монітора.</p>
+    </section>
+    <div class="passport-grid">
+      <aside class="device-list">
+        <h2>Відкалібрований пристрій</h2>
+        <div id="device-list-items"></div>
+      </aside>
+      <section class="report-column" aria-label="Звіт калібрування">
+        <article class="device-card">
+          <div class="device-head">
+            <img class="device-image" src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="">
+            <div><h2 id="device-title"></h2><div class="device-meta" id="device-meta"></div></div>
+            <span class="badge">Еталонна точність</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span>Середня ΔE2000</span><strong id="metric-de"></strong></div>
+            <div class="metric"><span>Охоплення</span><strong id="metric-gamut"></strong></div>
+            <div class="metric"><span>Біла точка</span><strong id="metric-white"></strong></div>
+            <div class="metric"><span>Яскравість</span><strong id="metric-brightness"></strong></div>
+          </div>
+        </article>
+        <article class="profile-card">
+          <span class="profile-icon" aria-hidden="true">◉</span>
+          <div class="profile-copy"><strong id="profile-name"></strong><small id="profile-meta"></small></div>
+          <div class="passport-actions"><button type="button" id="download-icc">Завантажити ICC</button><button type="button" id="share-icc">Надіслати собі</button></div>
+        </article>
+        <article class="history-card">
+          <h2>Журнал калібрувань</h2>
+          <div id="history-rows"></div>
+        </article>
+      </section>
+    </div>
+    <p class="notice" id="passport-state" role="status" aria-live="polite">Завантаження паспорта…</p>
+  </main>
+  <script>
+    const state = document.querySelector('#passport-state');
+    const passportGrid = document.querySelector('.passport-grid');
+    const session = window.KvantAuth.getSession();
+    const reportId = new URLSearchParams(window.location.search).get('id');
+
+    function showState(message) {
+      state.textContent = message;
+      passportGrid.classList.remove('ready');
+    }
+
+    function safeDate(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('uk-UA');
+    }
+
+    function makeHistoryRow(entry) {
+      const row = document.createElement('div');
+      row.className = 'history-row';
+      const copy = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = entry.title || 'Калібрування монітора';
+      copy.appendChild(title);
+      if (entry.details) {
+        const details = document.createElement('small');
+        details.textContent = entry.details;
+        copy.appendChild(details);
+      }
+      row.appendChild(copy);
+      const time = document.createElement('time');
+      time.textContent = safeDate(entry.date);
+      if (entry.date) time.dateTime = entry.date;
+      row.appendChild(time);
+      return row;
+    }
+
+    function loadPassport() {
+      if (!session) {
+        showState('Увійдіть до свого акаунта, щоб переглянути особистий паспорт калібрування.');
+        return;
+      }
+      if (!reportId) {
+        showState('Паспорт потрібно відкрити з відповідного виконаного замовлення в історії.');
+        return;
+      }
+      let reports;
+      try {
+        reports = JSON.parse(localStorage.getItem('kvant-calibration-reports') || '[]');
+      } catch (error) {
+        showState('Не вдалося прочитати збережені паспорти калібрування.');
+        return;
+      }
+      const report = Array.isArray(reports) && reports.find((entry) => entry && entry.id === reportId
+        && entry.serviceId === 'monitor-calibration'
+        && entry.completed === true
+        && typeof entry.completedAt === 'string'
+        && typeof entry.ownerEmail === 'string'
+        && entry.ownerEmail.toLowerCase() === session.email.toLowerCase());
+      if (!report) {
+        showState('Для цього акаунта немає збереженого паспорта калібрування. Паспорт з’явиться після виконання послуги та збереження замірів майстром.');
+        return;
+      }
+
+      const monitor = report.monitor || {};
+      const measurements = report.measurements || {};
+      const profile = report.profile || {};
+      document.querySelector('#device-list-items').replaceChildren();
+      const deviceButton = document.createElement('button');
+      deviceButton.type = 'button';
+      deviceButton.className = 'device-choice';
+      deviceButton.setAttribute('aria-pressed', 'true');
+      const deviceName = document.createElement('span');
+      const deviceStrong = document.createElement('strong');
+      deviceStrong.textContent = [monitor.manufacturer, monitor.model].filter(Boolean).join(' ') || 'Монітор';
+      const deviceMeta = document.createElement('small');
+      deviceMeta.textContent = `${monitor.profileName || 'ICC-профіль'} · ${safeDate(report.completedAt)}`;
+      deviceName.append(deviceStrong, deviceMeta);
+      const deviceDelta = document.createElement('b');
+      deviceDelta.textContent = `ΔE ${measurements.averageDeltaE ?? '—'}`;
+      deviceButton.append(deviceName, deviceDelta);
+      document.querySelector('#device-list-items').appendChild(deviceButton);
+
+      document.querySelector('#device-title').textContent = [monitor.manufacturer, monitor.model].filter(Boolean).join(' ') || 'Монітор';
+      document.querySelector('#device-meta').textContent = [monitor.serialNumber ? `S/N ${monitor.serialNumber}` : '', monitor.profileName || ''].filter(Boolean).join(' · ');
+      document.querySelector('#metric-de').textContent = measurements.averageDeltaE ?? '—';
+      document.querySelector('#metric-gamut').textContent = measurements.gamutCoverage ?? '—';
+      document.querySelector('#metric-white').textContent = measurements.whitePoint ?? '—';
+      document.querySelector('#metric-brightness').textContent = measurements.brightness ?? '—';
+      document.querySelector('#profile-name').textContent = profile.fileName || 'ICC-профіль недоступний';
+      document.querySelector('#profile-meta').textContent = profile.fileName
+        ? `Профіль ${profile.version || 'ICC'} · ${profile.size || ''}`
+        : 'Майстер ще не додав файл профілю до звіту.';
+
+      const history = Array.isArray(report.history) ? report.history : [];
+      if (report.nextCalibrationAt) history.push({ title:'Наступне рекомендоване калібрування', details:'Запишіться на повторну послугу приблизно через рік.', date:report.nextCalibrationAt });
+      const historyRows = document.querySelector('#history-rows');
+      historyRows.replaceChildren(...history.map(makeHistoryRow));
+      if (!history.length) historyRows.textContent = 'Історію обслуговування ще не додано.';
+
+      const downloadButton = document.querySelector('#download-icc');
+      const shareButton = document.querySelector('#share-icc');
+      const hasIcc = typeof profile.base64 === 'string' && profile.base64.length > 0;
+      downloadButton.disabled = !hasIcc;
+      shareButton.disabled = !hasIcc;
+      function getIccFile() {
+        const binary = atob(profile.base64);
+        const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+        return new File([new Blob([bytes], { type:'application/vnd.iccprofile' })], profile.fileName || 'monitor-profile.icc', { type:'application/vnd.iccprofile' });
+      }
+      downloadButton.addEventListener('click', () => {
+        if (!hasIcc) return;
+        const file = getIccFile();
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = file.name;
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+      shareButton.addEventListener('click', async () => {
+        if (!hasIcc) return;
+        const file = getIccFile();
+        if (!navigator.canShare || !navigator.canShare({ files:[file] })) {
+          showState('На цьому пристрої надсилання файлу не підтримується. Завантажте ICC-профіль і прикріпіть його до листа.');
+          return;
+        }
+        try {
+          await navigator.share({ title:'ICC-профіль монітора', files:[file] });
+        } catch (error) {
+          if (error.name !== 'AbortError') showState('Не вдалося відкрити меню надсилання ICC-профілю.');
+        }
+      });
+
+      state.textContent = `Персональний звіт за ${safeDate(report.completedAt)} · Замовлення ${report.orderNumber || report.bookingId || ''}`;
+      document.querySelector('.passport-grid').classList.add('ready');
+    }
+
+    loadPassport();
+  </script>  </script>
+</body>
+</html>

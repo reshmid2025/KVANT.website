@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVANT - Історія замовлень</title>
+  <style>
+    :root {
+      --burgundy:#a20a27;
+      --burgundy-dark:#82051b;
+      --ink:#202124;
+      --muted:#777;
+      --line:#e5e3de;
+      --paper:#f7f7f5;
+    }
+    * { box-sizing:border-box; min-width:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; font-size:10px; }
+    button, input { font:inherit; }
+    .topbar {
+      height:54px;
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      padding:0 20px;
+      background:#fff;
+      border-bottom:1px solid #eceae6;
+    }
+    .back-button {
+      width:max-content;
+      height:28px;
+      border:0;
+      background:transparent;
+      color:#555;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      cursor:pointer;
+    }
+    .back-arrow { width:7px; height:7px; border-left:1.5px solid var(--burgundy); border-bottom:1.5px solid var(--burgundy); transform:rotate(45deg); }
+    .brand { display:flex; align-items:center; gap:7px; color:inherit; text-decoration:none; }
+    .brand-mark { width:21px; height:21px; background:var(--burgundy); color:#fff; display:grid; place-items:center; font:700 11px Georgia,serif; }
+    .brand-name { font-family:Georgia,"Times New Roman",serif; font-size:10px; font-weight:700; }
+    .profile-link { justify-self:end; border:0; background:transparent; color:#555; font-size:8px; cursor:pointer; }
+    main { max-width:none; padding:0 28px 18px; }
+    .page-heading {
+      min-height:100px;
+      border-bottom:1px solid #dfdedb;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    h1 { margin:0 0 6px; font-family:Georgia,"Times New Roman",serif; font-size:22px; line-height:28px; }
+    .page-heading p { max-width:520px; margin:0; color:#777; font-size:8.5px; line-height:13px; }
+    .filters { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+    .filter {
+      min-height:28px;
+      border:0;
+      border-radius:14px;
+      background:#ecebe8;
+      color:#555;
+      padding:0 10px;
+      font-size:8.5px;
+      cursor:pointer;
+    }
+    .filter.active { background:var(--burgundy); color:#fff; font-weight:800; }
+    .orders-layout {
+      display:grid;
+      grid-template-columns:minmax(0,520px) 180px;
+      gap:16px;
+      padding-top:14px;
+    }
+    .order-list { display:grid; gap:8px; }
+    .order-card {
+      min-height:95px;
+      display:grid;
+      grid-template-columns:82px minmax(0,1fr) 82px;
+      align-items:center;
+      gap:10px;
+      border:1px solid #e5e3de;
+      border-radius:7px;
+      background:#fff;
+      padding:8px;
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .order-card:hover { transform:translateY(-2px); border-color:#d6d2cb; box-shadow:0 8px 18px rgba(32,33,36,.06); }
+    .order-image {
+      height:76px;
+      border-radius:5px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 50% 43%, rgba(162,10,39,.10) 0 18px, transparent 19px),
+        linear-gradient(145deg,#fafafa,#efefec);
+      position:relative;
+    }
+    .order-image > img { display:block; width:100%; height:100%; object-fit:cover; }
+    .order-main { min-width:0; }
+    .order-meta { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
+    .order-number { color:#555; font-size:8px; font-weight:800; }
+    .order-date { color:#777; font-size:7.5px; }
+    .status {
+      height:20px;
+      border-radius:10px;
+      background:#ecebe8;
+      color:#777;
+      display:grid;
+      place-items:center;
+      padding:0 7px;
+      font-size:7px;
+      white-space:nowrap;
+    }
+    .status.processing { background:#fff1dd; color:#9a6210; }
+    .status.active { background:#dff3ea; color:#0a7e5a; }
+    .status.done { background:#ecebe8; color:#777; }
+    .status.cancelled { background:#f5e8eb; color:#a20a27; }
+    .order-name {
+      margin:0 0 4px;
+      max-width:100%;
+      font-size:9.5px;
+      line-height:12px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .order-details { color:#777; font-size:7.5px; line-height:10px; }
+    .order-side { height:76px; display:flex; flex-direction:column; align-items:flex-end; justify-content:space-between; }
+    .order-total { font-size:9.5px; font-weight:900; white-space:nowrap; }
+    .repeat-button {
+      min-height:25px;
+      border:0;
+      border-radius:4px;
+      background:var(--burgundy);
+      color:#fff;
+      padding:0 8px;
+      font-size:7.5px;
+      cursor:pointer;
+    }
+    .repeat-button:disabled { background:#aaa; cursor:not-allowed; }
+    .passport-link { display:block; max-width:100%; color:var(--burgundy); font-size:7.5px; font-weight:700; text-align:right; text-decoration:underline; overflow-wrap:anywhere; }
+    .empty-orders {
+      min-height:180px;
+      border:1px dashed #d8d5cf;
+      border-radius:7px;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      color:#777;
+      padding:20px;
+    }
+    .sidebar { display:grid; gap:8px; align-content:start; }
+    .side-panel {
+      border:1px solid #e5e3de;
+      border-radius:7px;
+      background:#fff;
+      padding:10px;
+    }
+    .side-panel h2 { margin:0 0 9px; font-family:Georgia,"Times New Roman",serif; font-size:12px; }
+    .nearest-date { color:var(--burgundy); font-size:8px; font-weight:800; margin-bottom:5px; }
+    .nearest-title { font-size:9px; font-weight:800; margin-bottom:4px; }
+    .nearest-info { color:#777; font-size:7.5px; line-height:11px; }
+    .stats { display:grid; gap:7px; }
+    .stat { min-height:38px; border:1px solid #efefec; border-radius:5px; display:flex; flex-direction:column; justify-content:center; padding:6px 8px; }
+    .stat strong { font-size:10px; }
+    .stat span { margin-top:3px; color:#777; font-size:7.5px; }
+    .site-footer {
+      height:55px;
+      margin-top:14px;
+      border-top:1px solid #eceae6;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:#777;
+      font-size:7.5px;
+    }
+    @media (max-width:620px) {
+      .topbar { grid-template-columns:72px 1fr 72px; padding-inline:12px; }
+      .brand-name { display:none; }
+      main { padding-inline:12px; }
+      .page-heading { min-height:130px; align-items:flex-start; flex-direction:column; justify-content:center; }
+      .filters { justify-content:flex-start; }
+      .orders-layout { grid-template-columns:1fr; }
+      .sidebar { grid-row:1; grid-template-columns:1fr 1fr; }
+      .order-card { grid-template-columns:70px minmax(0,1fr) 76px; }
+      .order-image { height:70px; }
+      .order-side { height:70px; }
+      .site-footer { height:auto; min-height:62px; gap:8px; flex-direction:column; align-items:flex-start; justify-content:center; }
+    }
+    @media (max-width:430px) {
+      .sidebar { grid-template-columns:1fr; }
+      .order-card { grid-template-columns:58px minmax(0,1fr); min-height:108px; }
+      .order-image { height:58px; }
+      .order-side { grid-column:1/-1; height:auto; flex-direction:row; align-items:center; width:100%; }
+      .order-meta { flex-wrap:wrap; }
+      .order-name { white-space:normal; }
+    }
+  </style>
+  <script src="Auth.js" data-require-auth data-return-to="Orders.page.html" data-auth-reason="Історія замовлень доступна лише після входу."></script>
+  <script src="Language.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="back-button" id="back-to-store"><span class="back-arrow"></span>До магазину</button>
+    <a class="brand" href="Home.page.html" aria-label="На головну сторінку KVANT"><span class="brand-mark">K</span><span class="brand-name">KVANT · Історія замовлень</span></a>
+    <button type="button" class="profile-link" id="profile-link">Налаштування</button>
+  </header>
+  <main>
+    <section class="page-heading">
+      <div>
+        <h1>Історія замовлень і сервісних візитів</h1>
+        <p>Відстежуйте доставку товарів, керуйте зв’язаними візитами майстра та повторюйте попередні замовлення.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фільтр замовлень">
+        <button type="button" class="filter active" data-order-filter="Усі">Усі</button>
+        <button type="button" class="filter" data-order-filter="Товари">Товари</button>
+        <button type="button" class="filter" data-order-filter="Послуги">Послуги та візити</button>
+      </div>
+    </section>
+
+    <div class="orders-layout">
+      <section class="order-list" id="order-list" aria-label="Список замовлень"></section>
+      <aside class="sidebar">
+        <section class="side-panel">
+          <h2>Найближчий візит</h2>
+          <div class="nearest-date" id="nearest-date">Немає запланованих візитів</div>
+          <div class="nearest-title" id="nearest-title">Заплануйте виїзд майстра</div>
+          <div class="nearest-info" id="nearest-info"></div>
+        </section>
+        <section class="side-panel">
+          <h2>Статистика</h2>
+          <div class="stats">
+            <div class="stat"><strong id="active-count">2</strong><span>Активних замовлень</span></div>
+            <div class="stat"><strong id="completed-count">2</strong><span>Усього виконано</span></div>
+            <div class="stat"><strong id="spent-count">18 538 ₴</strong><span>Всього витрачено</span></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>KVANT — Концепт-стор техніки та сервісу робочого простору</span><span>Гарантія 24 місяці · Вхід мають бути захищений</span></footer>
+  </main>
+  <script>
+    const formatPrice = (value) => new Intl.NumberFormat('uk-UA').format(value);
+    const defaultOrders = [
+      { id:'#KV-4821', number:'4821', date:'18 грудня 2026', status:'Активовано', category:'Товари', kind:'Товари', title:'Keychron K2 Pro + Калібрування монітора колориметром', details:'Візит майстра: 11:00-13:00 · Адреса: Київ, Рейтарська, 19', total:6990, service:true, repeatable:true, items:[{id:'keychron-k2',name:'Механічна клавіатура Keychron K2 Pro',price:4690,type:'Товар',quantity:1},{id:'monitor-calibration',name:'Калібрування монитора колориметром',price:1400,type:'Послуга',quantity:1}] },
+      { id:'#KV-4756', number:'4756', date:'04 грудня 2026', status:'В дорозі', category:'Товари', kind:'Товари', title:'Архітектурна лампа Lume Bar + Органайзер Felt Tray', details:'Нова Пошта · ТТН 590123456789 · Відділення №14', total:4140, service:false, repeatable:true, items:[{id:'lume-bar',name:'Архітектурна лампа Lume Bar',price:2850,type:'Товар',quantity:1},{id:'felt-tray',name:'Модульний органайзер Felt Tray',price:1290,type:'Товар',quantity:1}] },
+      { id:'#KV-4612', number:'4612', date:'19 листопада 2026', status:'Виконано', category:'Послуги', kind:'Послуга', title:'Монтаж та кабель-менеджмент столу', details:'Майстер Андрій · Час виконання: 09:40-11:20', total:2100, service:true, repeatable:true, items:[{id:'desk-montage',name:'Монтаж та кабель-менеджмент столу',price:2100,type:'Послуга',quantity:1}] },
+      { id:'#KV-4498', number:'4498', date:'02 листопада 2026', status:'Доставлено', category:'Товари', kind:'Товар', title:'Хаб Thunderbolt 4 Studio Dock', details:'Гарантійний термін: до 02.11.2029 · Відділення №14', total:6200, service:false, repeatable:true, items:[{id:'thunderbolt-dock',name:'Хаб Thunderbolt 4 Studio Dock',price:6200,type:'Товар',quantity:1}] }
+    ];
+
+    function getOrders() {
+      const saved = JSON.parse(localStorage.getItem('kvant-last-order') || 'null');
+      const session = window.KvantAuth.getSession();
+      const serviceBookings = window.KvantBookings.getServiceBookings()
+        .filter((booking) => session && booking.ownerEmail.toLowerCase() === session.email.toLowerCase())
+        .map((booking) => {
+          const visitDate = new Date(`${booking.date}T12:00:00`);
+          const status = booking.status === 'completed' ? 'Виконано'
+            : booking.status === 'cancelled' ? 'Скасовано' : 'Активовано';
+          const item = {
+            id:booking.serviceId,
+            name:booking.serviceName,
+            price:booking.price,
+            type:'Послуга',
+            quantity:1
+          };
+          return {
+            id:`#${booking.id.slice(-8).toUpperCase()}`,
+            number:booking.id.slice(-8).toUpperCase(),
+            date:visitDate.toLocaleDateString('uk-UA', { day:'2-digit', month:'long', year:'numeric' }),
+            status,
+            category:'Послуги',
+            kind:'Послуга',
+            title:booking.serviceName,
+            details:`Візит: ${booking.time} · ${booking.engineer} · Адреса: ${booking.city}, ${booking.address}`,
+            total:booking.price,
+            service:true,
+            repeatable:booking.status !== 'cancelled',
+            booking:true,
+            bookingId:booking.id,
+            bookingServiceId:booking.serviceId,
+            items:[item]
+          };
+        });
+      if (!saved) return [...serviceBookings, ...defaultOrders];
+      const live = {
+        id:saved.number ? `#${saved.number}` : '#KV-НОВЕ',
+        number:saved.number ? saved.number.replace('KV-','') : 'НОВЕ',
+        date:new Date(saved.createdAt).toLocaleDateString('uk-UA', { day:'2-digit', month:'long', year:'numeric' }),
+        status:'Активовано',
+        category:saved.items?.length && saved.items.every((item) => item.type === 'Послуга') ? 'Послуги' : 'Товари',
+        kind:saved.items?.length && saved.items.every((item) => item.type === 'Послуга') ? 'Послуга' : 'Товар',
+        title:saved.items?.map((item) => item.name).join(' + ') || 'Замовлення KVANT',
+        details:`${saved.address || 'Адреса не вказана'} · Оплата: ${saved.payment === 'cash' ? 'при отриманні' : 'карткою'}`,
+        total:saved.total || 0,
+        service:saved.items?.some((item) => item.type === 'Послуга') || false,
+        repeatable:true,
+        items:saved.items || []
+      };
+      return [live, ...serviceBookings, ...defaultOrders];
+    }
+
+    function getCalibrationPassportForOrder(order) {
+      const session = window.KvantAuth.getSession();
+      if (!session || order.status !== 'Виконано'
+        || !(order.items || []).some((item) => item.id === 'monitor-calibration')) return null;
+      try {
+        const reports = JSON.parse(localStorage.getItem('kvant-calibration-reports') || '[]');
+        if (!Array.isArray(reports)) return null;
+        return reports.find((report) => report && report.serviceId === 'monitor-calibration'
+          && typeof report.id === 'string'
+          && report.completed === true
+          && typeof report.completedAt === 'string'
+          && typeof report.ownerEmail === 'string'
+          && report.ownerEmail.toLowerCase() === session.email.toLowerCase()
+          && ((order.bookingId && report.bookingId === order.bookingId)
+            || (order.number && report.orderNumber === order.number))) || null;
+      } catch (error) {
+        console.error('Unable to load calibration passports for order history.', error);
+        return null;
+      }
+    }
+
+    let activeFilter = 'Усі';
+    const orderList = document.querySelector('#order-list');
+
+    function statusClass(status) {
+      if (status === 'В дорозі') return 'processing';
+      if (status === 'Активовано') return 'active';
+      if (status === 'Виконано' || status === 'Доставлено') return 'done';
+      return 'cancelled';
+    }
+
+    const orderImageUrls = {
+      'keychron-k2': 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=85',
+      'lume-bar': 'https://image.benq.com/is/image/benqco/screenbar-pro-product?$ResponsivePreset$&fmt=png-alpha',
+      'monitor-calibration': 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85',
+      'thunderbolt-dock': 'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=85',
+      'desk-montage': 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85',
+      'felt-tray': 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=85',
+      'desk-diagnostics': 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85',
+      'ergonomic-tuning': 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85',
+      'wire-cleanup': 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85',
+      'office-mouse': 'https://resource.logitech.com/w_1440,h_660,ar_24:11,c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/mx-master-3s/mx-master-3s-graphite-ident.jpg',
+      '4k-monitor': 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=85',
+      'ergonomic-chair': 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&fit=crop&w=800&q=85',
+      'desk-mat': 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85',
+      'desk-headphones': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85',
+      'usb-hub-pro': 'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=85'
+    };
+
+    function renderOrders() {
+      const orders = getOrders();
+      document.querySelector('[data-order-filter="Усі"]').textContent = `Усі (${orders.length})`;
+      document.querySelector('[data-order-filter="Товари"]').textContent = `Товари (${orders.filter((order) => order.category === 'Товари').length})`;
+      document.querySelector('[data-order-filter="Послуги"]').textContent = `Послуги та візити (${orders.filter((order) => order.category === 'Послуги').length})`;
+      const visible = orders.filter((order) => {
+        if (activeFilter === 'Усі') return true;
+        if (activeFilter === 'Товари') return order.category === 'Товари';
+        return order.category === 'Послуги';
+      });
+      orderList.innerHTML = '';
+      if (!visible.length) {
+        orderList.innerHTML = '<div class="empty-orders">За вибраним фільтром замовлень не знайдено.</div>';
+        return;
+      }
+      visible.forEach((order) => {
+        const row = document.createElement('article');
+        row.className = 'order-card';
+        row.dataset.category = order.category;
+        row.innerHTML = `
+          <div class="order-image${order.service ? ' service' : ''}"></div>
+          <div class="order-main">
+            <div class="order-meta"><span class="order-number">${order.id}</span><span class="order-date">${order.date}</span><span class="status ${statusClass(order.status)}">${order.status}</span></div>
+            <h2 class="order-name">${order.title}</h2>
+            <div class="order-details">${order.details}</div>
+          </div>
+          <div class="order-side"><strong class="order-total">${formatPrice(order.total)} ₴</strong><button type="button" class="repeat-button" data-repeat="${order.id}" ${order.repeatable ? '' : 'disabled'}>${order.booking ? 'Записатися знову' : 'Повторити'}</button></div>`;
+        const passport = getCalibrationPassportForOrder(order);
+        if (passport) {
+          const passportLink = document.createElement('a');
+          passportLink.className = 'passport-link';
+          passportLink.href = `CalibrationPassport.page.html?id=${encodeURIComponent(passport.id)}`;
+          passportLink.textContent = 'Паспорт калібрування';
+          row.querySelector('.order-main').appendChild(passportLink);
+        }
+        const firstItem = order.items && order.items[0];
+        const image = document.createElement('img');
+        image.src = orderImageUrls[firstItem && firstItem.id] || 'https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=800&q=85';
+        image.alt = firstItem ? firstItem.name : order.title;
+        if (firstItem && firstItem.id === 'lume-bar') image.style.objectFit = 'contain';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        row.querySelector('.order-image').appendChild(image);
+        orderList.appendChild(row);
+      });
+      const activeCount = orders.filter((order) => ['Активовано','В дорозі'].includes(order.status)).length;
+      const completedCount = orders.filter((order) => ['Виконано','Доставлено'].includes(order.status)).length;
+      const spent = orders.reduce((sum, order) => sum + order.total, 0);
+      document.querySelector('#active-count').textContent = activeCount;
+      document.querySelector('#completed-count').textContent = completedCount;
+      document.querySelector('#spent-count').textContent = `${formatPrice(spent)} ₴`;
+      const nearestBooking = orders.find((order) => order.booking && order.status === 'Активовано');
+      document.querySelector('#nearest-date').textContent = nearestBooking ? nearestBooking.date : 'Немає запланованих візитів';
+      document.querySelector('#nearest-title').textContent = nearestBooking ? nearestBooking.title : 'Заплануйте виїзд майстра';
+      document.querySelector('#nearest-info').textContent = nearestBooking ? nearestBooking.details : '';
+    }
+
+    document.querySelectorAll('[data-order-filter]').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.orderFilter;
+        document.querySelectorAll('[data-order-filter]').forEach((candidate) => candidate.classList.toggle('active', candidate === button));
+        renderOrders();
+      });
+    });
+
+    orderList.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-repeat]');
+      if (!button) return;
+      const orders = getOrders();
+      const order = orders.find((item) => item.id === button.dataset.repeat);
+      if (!order) return;
+      if (order.booking && order.bookingServiceId) {
+        window.location.href = `Booking.page.html#service=${encodeURIComponent(order.bookingServiceId)}`;
+        return;
+      }
+      const sourceItems = order.items || [{ id:`${order.number}-0`, name:order.title, price:order.total, type:order.category === 'Послуги' ? 'Послуга' : 'Товар', quantity:1 }];
+      const limits = (type) => type === 'Послуга' ? 1 : 10;
+      const cart = sourceItems.map((item) => ({ ...item, quantity:Math.min(Number(item.quantity) || 1, limits(item.type)) }));
+      localStorage.setItem('kvant-cart', JSON.stringify(cart));
+      window.location.href = 'Cart.page.html';
+    });
+
+    document.querySelector('#back-to-store').addEventListener('click', () => window.location.href = 'Store.page.html');
+    document.querySelector('#profile-link').addEventListener('click', () => window.location.href = 'Profile.page.html');
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'kvant-service-bookings' || event.key === 'kvant-calibration-reports') renderOrders();
+    });
+    renderOrders();
+  </script>
+</body>
+</html>

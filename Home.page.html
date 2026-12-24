@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVANT - Головна</title>
+  <style>
+    :root {
+      --red:#a20a27;
+      --ink:#202124;
+      --paper:#f7f7f5;
+      --line:#e1dfda;
+      --page-pad:clamp(12px, 3vw, 28px);
+      --content:920px;
+      --section-gap:clamp(24px, 4vw, 34px);
+      --card-gap:clamp(8px, 1.2vw, 12px);
+    }
+    * { box-sizing:border-box; min-width:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    img, input, button { max-width:100%; }
+    body { margin:0; padding-top:64px; background:var(--paper); color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; font-size:10px; }
+    button, input { font:inherit; }
+
+    .welcome-alert { position:fixed; z-index:1000; top:76px; right:20px; width:min(360px, calc(100vw - 28px)); padding:18px 42px 18px 18px; border:1px solid #e5e1dc; border-left:4px solid var(--red); border-radius:8px; background:#fff; box-shadow:0 12px 36px rgba(32,33,36,.18); opacity:0; transform:translateY(-10px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
+    .welcome-alert.is-visible { opacity:1; transform:translateY(0); pointer-events:auto; }
+    .welcome-alert__eyebrow { margin:0 0 5px; color:var(--red); font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .welcome-alert__title { margin:0 0 6px; font-family:Georgia,"Times New Roman",serif; font-size:19px; line-height:1.2; }
+    .welcome-alert__text { margin:0 0 13px; color:#666; font-size:12px; line-height:1.5; }
+    .welcome-alert__actions { display:flex; align-items:center; gap:14px; }
+    .welcome-alert__link { display:inline-block; padding:9px 13px; border-radius:4px; background:var(--red); color:#fff; font-size:11px; font-weight:700; text-decoration:none; }
+    .welcome-alert__link:hover { background:#82071e; }
+    .welcome-alert__close { position:absolute; top:9px; right:10px; width:28px; height:28px; border:0; border-radius:50%; background:#f4f3f1; color:#555; font-size:19px; line-height:1; cursor:pointer; }
+    .welcome-alert__close:focus-visible, .welcome-alert__link:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+    @media (max-width:430px) { .welcome-alert { top:72px; right:10px; } }
+
+    html { scroll-padding-top:72px; }
+    .topbar { position:fixed; top:0; left:0; right:0; z-index:50; width:100%; min-height:64px; height:64px; background:#fff; border-bottom:1px solid #eceae6; display:grid; grid-template-columns:minmax(100px,1fr) auto minmax(170px,1fr); align-items:center; padding:8px var(--page-pad); }
+    .brand { display:flex; align-items:center; gap:7px; color:inherit; text-decoration:none; cursor:pointer; }
+    .brand:focus-visible { outline:2px solid var(--red); outline-offset:3px; border-radius:3px; }
+    .brand-mark { width:24px; height:24px; background:var(--red); color:#fff; display:grid; place-items:center; font:700 12px Georgia,serif; }
+    .brand-name { font-size:13px; font-weight:800; }
+    .nav { display:flex; gap:18px; }
+    .nav a { color:#555; text-decoration:none; font-size:10px; }
+    .top-actions { justify-self:end; display:flex; align-items:center; gap:8px; }
+    .account-link { height:30px; min-width:54px; display:grid; place-items:center; padding:0 12px; border:1px solid #deddd8; border-radius:4px; background:#fff; color:#202124; font-size:10px; text-decoration:none; }
+    .account-link:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+    .cart { height:30px; min-width:92px; border:0; border-radius:4px; background:var(--red); color:#fff; font-weight:700; padding:0 11px; font-size:10px; }
+
+    main { width:100%; max-width:none; margin:0 auto; }
+    .hero-wrap { background:#fbfaf8; }
+    .hero { min-height:clamp(340px, 38vw, 420px); max-width:var(--content); width:calc(100% - (2 * var(--page-pad))); margin:auto; display:grid; grid-template-columns:minmax(0,1fr) clamp(280px,32vw,360px); align-items:center; }
+    .hero-copy { padding:34px 28px 26px 0; }
+    .eyebrow { display:inline-block; background:#f1f1ee; border-radius:3px; padding:7px 10px; color:#555; font-size:10px; }
+    h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; }
+    h1 { max-width:520px; margin:16px 0 12px; font-size:clamp(28px,4vw,34px); line-height:1.15; letter-spacing:-1.2px; }
+    .lead { max-width:520px; margin:0; color:#777; font-size:12px; line-height:19px; }
+    .hero-actions { display:flex; gap:10px; margin-top:22px; }
+    .btn { height:34px; border:1px solid #deddd8; border-radius:4px; background:#fff; color:#555; padding:0 15px; font-size:10px; }
+    .btn.primary { border:0; background:var(--red); color:#fff; }
+
+    .stats { display:flex; gap:64px; margin-top:24px; }
+    .stat strong { display:block; font-family:Georgia,"Times New Roman",serif; font-size:15px; }
+    .stat span { display:block; margin-top:4px; color:#777; font-size:9px; }
+
+    .hero-card { width:100%; height:clamp(280px,34vw,318px); background:#fff; border:1px solid #dedcd7; border-radius:5px; padding:0 0 10px; align-self:end; margin-bottom:18px; overflow:hidden; }
+    .hero-card img { width:100%; height:calc(100% - 46px); display:block; object-fit:cover; }
+    .hero-card-caption { height:46px; padding:7px 10px 0; }
+    .hero-card-title { display:flex; justify-content:space-between; font-family:Georgia,"Times New Roman",serif; font-size:12px; font-weight:700; }
+    .hero-card-sub { margin-top:3px; color:#777; font-size:9px; }
+
+
+    .section { max-width:var(--content); width:calc(100% - (2 * var(--page-pad))); margin:0 auto; }
+    .catalog-section { padding-top:var(--section-gap); }
+    .section-head { display:flex; align-items:end; justify-content:space-between; margin-bottom:16px; }
+    .section-head h2 { margin:0 0 5px; font-size:24px; }
+    .section-head p { margin:0; color:#777; font-size:10px; }
+    .tabs { display:flex; gap:5px; }
+    .tab { height:30px; border:0; border-radius:15px; background:#ebeae7; color:#555; padding:0 12px; font-size:10px; }
+    .tab.active { background:var(--red); color:#fff; }
+    .tab, .mini-btn, .btn, .cart { cursor:pointer; }
+    .tab:focus-visible, .mini-btn:focus-visible, .btn:focus-visible, .cart:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+    .product[hidden] { display:none; }
+    .mini-btn.added { background:#202124; }
+    .mini-btn:disabled { background:#aaa; cursor:not-allowed; opacity:.8; transform:none; }
+    .limit-label {
+      display:block;
+      height:9px;
+      margin:0 0 2px;
+      color:#595959;
+      font-size:7px;
+      line-height:9px;
+      text-align:right;
+    }
+    .limit-label[hidden] { display:none; }
+    .limit-label.reached {
+      color:#a20a27;
+      font-weight:800;
+    }
+
+    .catalog { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:var(--card-gap); }
+    .product { min-height:clamp(280px,38vw,320px); background:#fff; border:1px solid #dedcd7; border-radius:6px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+    .product-tag { position:absolute; z-index:2; left:8px; top:8px; height:21px; display:grid; place-items:center; background:#fff; border:1px solid #eee; border-radius:3px; padding:0 8px; font-size:9px; }
+    .product-tag.service { background:#222; color:#fff; border:0; }
+    .product-image { height:clamp(140px,20vw,180px); flex:none; background:#f3f3f1; display:grid; place-items:center; }
+    .product-image img { width:100%; height:100%; object-fit:cover; }
+    .custom-products-error { margin:8px 0 0; color:#b31530; font-size:9px; }
+    .product-review-status { display:grid; gap:6px; margin:8px 0 0; }
+    .product-review-status:empty { display:none; }
+    .product-review-status-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 10px; border:1px solid #dedcd7; border-radius:5px; background:#fff; font-size:9px; line-height:1.45; }
+    .product-review-status-item p { margin:0; }
+    .product-review-status-item[data-kind="rejected"] { border-color:#e8c5cb; color:#9d2034; }
+    .product-review-status-item button { flex:none; border:0; background:transparent; color:inherit; font:inherit; text-decoration:underline; cursor:pointer; }
+    .product[data-id="lume-bar"] .product-image { position:relative; overflow:hidden; }
+    .product[data-id="lume-bar"] .product-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+    .product-placeholder { width:54px; height:54px; border:1px solid #ddd; background:#fff; }
+    .product-body { position:relative; z-index:1; min-height:123px; height:auto; flex:1; padding:10px; display:flex; flex-direction:column; background:#fff; color:#202124; }
+    .product-title { min-height:30px; color:#202124; font-size:12px; line-height:15px; font-weight:700; }
+    .product-desc { color:#595959; font-size:10px; line-height:13px; }
+    .product-foot { height:34px; margin-top:auto; display:flex; align-items:end; justify-content:space-between; gap:6px; }
+    .product-foot .price { min-width:0; flex:1 1 auto; white-space:nowrap; }
+    .price { font-weight:800; }
+    .mini-btn { height:28px; min-width:68px; max-width:100%; flex:0 1 auto; padding:0 6px; border:0; border-radius:4px; background:var(--red); color:#fff; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    @media (max-width:850px) { .catalog { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+    .features { padding:34px 0 28px; }
+    .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:var(--card-gap); }
+    .feature { min-height:110px; height:auto; background:#fff; border:1px solid #dedcd7; border-radius:5px; padding:16px 14px; }
+    .feature-icon { width:22px; height:22px; display:grid; place-items:center; color:var(--red); border:1.5px solid var(--red); border-radius:3px; margin-bottom:9px; font-size:13px; font-weight:700; }
+    .feature:nth-child(1) .feature-icon::before { content:"▣"; }
+    .feature:nth-child(2) .feature-icon::before { content:"↗"; }
+    .feature:nth-child(3) .feature-icon::before { content:"✓"; }
+    .feature h3 { margin:0 0 7px; font-family:"Segoe UI",Arial,sans-serif; font-size:12px; }
+    .feature p { margin:0; color:#777; font-size:9.5px; line-height:13px; }
+
+    .reviews { padding:18px 0 28px; }
+    .review-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:var(--card-gap); }
+    .review { min-height:82px; height:auto; background:#fff; border:1px solid #dedcd7; border-radius:5px; padding:13px; }
+    .review p { margin:0 0 9px; color:#555; font-size:10px; line-height:14px; }
+    .review-meta { display:flex; justify-content:space-between; color:#777; font-size:9px; }
+
+    .cta { min-height:86px; height:auto; background:#202020; color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 28px; padding:14px 20px; }
+    .cta h2 { margin:0 0 6px; font-size:22px; }
+    .cta p { margin:0; color:#aaa; font-size:10px; }
+    .cta-actions { display:flex; gap:10px; }
+    .bundles { padding:24px 0 30px; }
+    .bundle-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--card-gap); }
+    .bundle { min-width:0; overflow:hidden; background:#fff; border:1px solid #dedcd7; border-radius:6px; }
+    .bundle-image { height:clamp(150px,20vw,190px); position:relative; background:#f1f0ec; }
+    .bundle-image img { display:block; width:100%; height:100%; object-fit:cover; }
+    .bundle-savings { position:absolute; top:9px; left:9px; padding:4px 7px; border-radius:3px; background:#176c52; color:#fff; font-size:9px; font-weight:700; }
+    .bundle-body { padding:12px 14px 13px; }
+    .bundle h3 { margin:0 0 5px; font-size:14px; }
+    .bundle p { min-height:28px; margin:0 0 10px; color:#777; font-size:9px; line-height:13px; }
+    .bundle-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .bundle-price { font-size:10px; font-weight:800; white-space:nowrap; }
+    .bundle-price del { margin-left:5px; color:#888; font-size:8px; font-weight:400; }
+    .bundle button { min-height:28px; max-width:100%; border:0; border-radius:4px; background:var(--red); color:#fff; padding:0 10px; font-size:9px; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .faq { display:grid; grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr); align-items:start; gap:var(--card-gap); padding:22px 0 30px; }
+    .faq .section-head { margin:0; }
+    .faq-grid { display:grid; grid-template-columns:1fr; gap:8px; }
+    .faq-item { border:1px solid #dedcd7; border-radius:5px; background:#fff; overflow:hidden; }
+    .faq-item summary { min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:10px; list-style:none; cursor:pointer; padding:10px 12px; font-size:10.5px; font-weight:700; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:"+"; flex:none; width:18px; height:18px; display:grid; place-items:center; border-radius:50%; background:#f1f1ee; color:#555; }
+    .faq-item[open] summary::after { content:"−"; background:var(--red); color:#fff; }
+    .faq-item p { margin:0; border-top:1px solid #efefec; padding:10px 12px 12px; color:#777; font-size:9.5px; line-height:14px; }
+
+    footer { min-height:55px; background:#fff; border-top:1px solid #eceae6; }
+    .footer-inner { max-width:var(--content); width:calc(100% - (2 * var(--page-pad))); min-height:86px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 0; }
+    .footer-brand { display:flex; align-items:center; gap:8px; }
+    .footer-brand strong { font-size:11px; }
+    .footer-brand span { color:#777; font-size:9px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:14px; }
+    .footer-links a { color:#555; text-decoration:none; font-size:9px; }
+    .footer-links a:hover { color:var(--red); }
+
+    html { scroll-behavior:smooth; }
+    .topbar { box-shadow:0 1px 0 rgba(32,33,36,.04); }
+    .brand, .nav a, .btn, .cart, .tab, .mini-btn {
+      transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .nav a:hover { color:var(--red); }
+    .brand:hover .brand-mark { transform:rotate(-4deg) scale(1.04); }
+    .brand-mark { transition:transform .18s ease; }
+    .btn:hover, .cart:hover, .mini-btn:hover, .tab:hover { transform:translateY(-1px); }
+    .btn:active, .cart:active, .mini-btn:active, .tab:active { transform:translateY(0) scale(.98); }
+    .hero-copy { animation:hero-in .55s cubic-bezier(.2,.75,.25,1) both; }
+    .hero-card { animation:hero-card-in .65s .08s cubic-bezier(.2,.75,.25,1) both; transition:transform .25s ease, box-shadow .25s ease; }
+    .hero-card:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(32,33,36,.09); }
+    .hero-card img { transition:transform .6s cubic-bezier(.2,.75,.25,1); }
+    .hero-card:hover img { transform:scale(1.025); }
+    .section { position:relative; }
+    .reveal { opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s cubic-bezier(.2,.75,.25,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .cta.reveal {
+      opacity:0;
+      transform:translateY(16px) scale(.985);
+      clip-path:inset(0 100% 0 0);
+      transform-origin:left;
+      transition:
+        opacity .45s ease,
+        transform .55s cubic-bezier(.2,.75,.25,1),
+        clip-path .65s cubic-bezier(.2,.75,.25,1);
+    }
+    .cta.reveal.visible {
+      opacity:1;
+      transform:translateY(0) scale(1);
+      clip-path:inset(0 0 0 0);
+    }
+    .cta.reveal > * {
+      opacity:0;
+      transform:translateY(8px);
+      transition:opacity .35s ease .18s, transform .35s ease .18s;
+    }
+    .cta.reveal.visible > * {
+      opacity:1;
+      transform:translateY(0);
+    }
+    .product, .feature, .review { transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .product:hover, .feature:hover, .review:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(32,33,36,.07); border-color:#d5d1c9; }
+    .product { transition:opacity .2s ease, transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .tab.active { box-shadow:0 3px 10px rgba(162,10,39,.16); }
+    .bundle, .faq-item { transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .18s ease; }
+    .bundle:hover { transform:translateY(-3px); box-shadow:0 8px 18px rgba(32,33,36,.07); border-color:#d5d1c9; }
+    .bundle button { transition:background-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .bundle button:hover { background:#82051b; transform:translateY(-1px); box-shadow:0 5px 12px rgba(162,10,39,.15); }
+    .faq-item { transition:border-color .18s ease, box-shadow .18s ease; }
+    .faq-item[open] { border-color:#d6d2ca; box-shadow:0 6px 14px rgba(32,33,36,.05); }
+    .faq-item summary:focus-visible { outline:2px solid var(--red); outline-offset:-3px; }
+
+    @keyframes hero-in {
+      from { opacity:0; transform:translateY(10px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes hero-card-in {
+      from { opacity:0; transform:translateY(18px) scale(.985); }
+      to { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+      .cta.reveal,
+      .cta.reveal.visible { clip-path:none; }
+      .cta.reveal > *,
+      .cta.reveal.visible > * { opacity:1; transform:none; transition:none; }
+    }
+
+    .topbar, main, .section, .hero, .product, .feature, .review, .cta {
+      max-width:100%;
+    }
+    .product-body, .product-foot, .hero-actions, .stats, .tabs, .cta-actions {
+      min-width:0;
+    }
+    .product-title, .product-desc, .limit-label {
+      max-width:100%;
+      overflow-wrap:anywhere;
+    }
+    .limit-label {
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    @media (max-width:430px) {
+      .product-foot { gap:4px; }
+      .mini-btn { max-width:72px; }
+      .limit-label { max-width:78px; }
+      .cta-actions { width:100%; }
+      .bundle-grid { grid-template-columns:1fr; }
+      .faq { grid-template-columns:1fr; }
+      .faq-grid { grid-template-columns:1fr; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+
+    @media (max-width:700px) {
+      .topbar { padding-inline:12px; }
+      .hero { max-width:100%; padding-inline:12px; }
+      .section { max-width:100%; }
+      .footer-inner { max-width:100%; padding-inline:12px; }
+    }
+
+    @media (max-width:430px) {
+      .topbar { grid-template-columns:1fr auto; }
+      .nav { display:none; }
+      .top-actions { gap:5px; }
+      .account-link { min-width:48px; padding:0 9px; }
+      .cart { min-width:78px; padding:0 8px; }
+      .hero { height:auto; grid-template-columns:1fr; padding:20px; }
+      .hero-copy { padding:0; }
+      .hero-card { width:100%; }
+      .section { padding-inline:12px; }
+      .catalog { grid-template-columns:1fr; }
+      .feature-grid { grid-template-columns:1fr; }
+      .feature { height:auto; min-height:84px; }
+      .review-grid { grid-template-columns:1fr; }
+      .review { height:auto; min-height:62px; }
+      .cta { height:auto; min-height:66px; gap:12px; align-items:flex-start; flex-direction:column; padding:12px 15px; }
+      .cta-actions { width:100%; max-width:100%; flex-wrap:wrap; }
+      .hero-actions, .stats, .tabs { max-width:100%; flex-wrap:wrap; }
+      .cta-actions .btn { flex:1; }
+      h1, h2, h3, p, .section-head, .hero-actions, .stats, .tabs { overflow-wrap:anywhere; }
+    }
+  </style>
+  <script src="Auth.js"></script>
+  <script src="Language.js" defer></script>
+</head>
+<body>
+  <aside class="welcome-alert" id="welcome-alert" role="status" aria-labelledby="welcome-alert-title" aria-hidden="true">
+    <button class="welcome-alert__close" type="button" aria-label="Закрити повідомлення">×</button>
+    <p class="welcome-alert__eyebrow">Вітаємо у KVANT</p>
+    <h2 class="welcome-alert__title" id="welcome-alert-title">Техніка та сервіс в одному місці</h2>
+    <p class="welcome-alert__text">Знайдіть усе для робочого простору та замовте зручний сервіс.</p>
+    <div class="welcome-alert__actions"><a class="welcome-alert__link" href="Store.page.html">Переглянути каталог</a></div>
+  </aside>
+  <header class="topbar">
+    <a class="brand" href="Home.page.html" aria-label="На головну сторінку KVANT"><span class="brand-mark">K</span><span class="brand-name">KVANT</span></a>
+    <nav class="nav" aria-label="Основна навігація"><a href="#catalog">Хіти каталогу</a><a href="#features">Як це працює</a><a href="#reviews">Відгуки</a><a href="Store.page.html">Увесь каталог</a></nav>
+    <div class="top-actions"><a class="account-link" id="account-link" data-account-link href="Auth.page.html">Вхід</a><button class="cart" data-cart-link>Кошик · <span class="cart-count">0</span></button></div>
+  </header>
+
+  <main>
+    <div class="hero-wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Техніка та сервіс · Київ і вся Україна</span>
+          <h1>Робочий стіл, де техніка та сервіс працюють як одне ціле</h1>
+          <p class="lead">Добірні девайси для щоденної роботи - клавіатури, лампи, док-станції - разом із виїздом майстра для монтажу, прихованого кабель-менеджменту та калібрування дисплеїв.</p>
+          <div class="hero-actions"><button type="button" class="btn primary" data-go-catalog>Обрати товари та послуги</button><button type="button" class="btn" data-go-store>Увесь каталог</button></div>
+          <div class="stats"><div class="stat"><strong>24 міс</strong><span>Офіційна гарантія</span></div><div class="stat"><strong>24 год</strong><span>Виїзд майстра в Києві</span></div><div class="stat"><strong>4.9 ★</strong><span>Середня оцінка</span></div></div>
+        </div>
+        <article class="hero-card">
+          <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?auto=format&fit=crop&w=600&q=85" alt="Робочий простір">
+          <div class="hero-card-caption"><div class="hero-card-title"><span>Готове рішення «Чистий стіл»</span><span>6 790 ₴</span></div><div class="hero-card-sub">Механічна клавіатура + профільний кабель-менеджмент</div></div>
+        </article>
+      </section>
+    </div>
+
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-head"><div><h2>Хіти каталогу</h2><p>Поєднайте фізичні товари та послуги майстра в одному кошику.</p></div><div class="tabs" role="group" aria-label="Фільтр каталогу"><button type="button" class="tab active" data-filter="Усі" aria-pressed="true">Усі</button><button type="button" class="tab" data-filter="Товар" aria-pressed="false">Товари</button><button type="button" class="tab" data-filter="Послуга" aria-pressed="false">Послуги</button></div></div>
+      <div class="catalog">
+        <article class="product" data-id="keychron-k2" data-name="Клавіатура Keychron K2 Pro" data-price="4690" data-type="Товар"><span class="product-tag">Товар</span><div class="product-image"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Механічна клавіатура" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Клавіатура Keychron K2 Pro</div><div class="product-desc">Бездротова 75%, алюмінієвий корпус</div><div class="product-foot"><span class="price">4 690 ₴</span><button class="mini-btn" data-add>В кошик</button></div></div></article>
+        <article class="product" data-id="lume-bar" data-name="Лампа Lume Bar" data-price="2850" data-type="Товар"><span class="product-tag">Товар</span><div class="product-image"><img src="https://image.benq.com/is/image/benqco/screenbar-pro-product?$ResponsivePreset$&amp;fmt=png-alpha" alt="Лампа на монітор" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Лампа Lume Bar</div><div class="product-desc">Асиметричне світло без відблисків</div><div class="product-foot"><span class="price">2 850 ₴</span><button class="mini-btn" data-add>В кошик</button></div></div></article>
+        <article class="product" data-id="monitor-calibration" data-name="Калібрування монітора" data-price="1400" data-type="Послуга"><span class="product-tag service">Послуги</span><div class="product-image"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Монітор для калібрування" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Калібрування монітора</div><div class="product-desc">Точні профілі sRGB і P3 з виїздом майстра</div><div class="product-foot"><span class="price">1 400 ₴</span><button class="mini-btn" data-add>Замовити</button></div></div></article>
+        <article class="product" data-id="desk-montage" data-name="Кабель-менеджмент столу" data-price="2100" data-type="Послуга"><span class="product-tag service">Послуги</span><div class="product-image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Організоване робоче місце" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Кабель-менеджмент столу</div><div class="product-desc">Прихована прокладка кабелів та монтаж</div><div class="product-foot"><span class="price">2 100 ₴</span><button class="mini-btn" data-add>Замовити</button></div></div></article>
+      </div>
+      <p class="custom-products-error" id="custom-products-error" role="alert" hidden></p>
+      <div class="product-review-status" id="product-review-status" aria-live="polite"></div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="section-head"><div><h2>Як ми облаштовуємо ваш простір</h2><p>Поєднуємо процес від вибору девайсу до фінальної перевірки на вашому столі.</p></div></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon" aria-hidden="true"></div><h3>Оберіть техніку чи послугу</h3><p>Підберіть потрібні пристрої та послуги майстра в одному замовленні.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true"></div><h3>Доставка та виїзд майстра</h3><p>Привеземо замовлення або майстер змонтує й налаштує техніку на місці.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true"></div><h3>Гарантія 24 місяці</h3><p>Офіційна гарантія на пристрої та виконані сервісні роботи.</p></article>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <h2>Відгуки клієнтів</h2>
+      <div class="review-grid">
+        <article class="review"><p>«Замовив Keychron K2 разом з організацією кабелів. Майстер усе акуратно налаштував, і вже наступного дня робоче місце було готове»</p><div class="review-meta"><strong>Дмитро, продуктовий дизайнер</strong><span>Київ · Перевірена покупка</span></div></article>
+        <article class="review"><p>«Калібрування монітора колориметром допомогло точно передавати кольори під час друку. Дуже зручно, що все можна замовити в одному кошику»</p><div class="review-meta"><strong>Ірина, артдиректорка</strong><span>Київ · Перевірена покупка</span></div></article>
+      </div>
+    </section>
+
+    <section class="section bundles" id="bundles">
+      <div class="section-head"><div><h2>Готові комплекти з економією</h2><p>Поєднайте техніку з виїздом майстра — дешевше, ніж замовляти окремо.</p></div></div>
+      <div class="bundle-grid">
+        <article class="bundle">
+          <div class="bundle-image"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Органайзер і аксесуари для робочого столу" loading="lazy" decoding="async"><span class="bundle-savings">Економія 550 ₴</span></div>
+          <div class="bundle-body"><h3>Комплект «Фокус і світло»</h3><p>Лампа Lume Bar, органайзер Felt Tray та професійний кабель-менеджмент.</p><div class="bundle-foot"><span class="bundle-price">5 690 ₴ <del>6 240 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+        </article>
+        <article class="bundle">
+          <div class="bundle-image"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Монітор для калібрування і точного кольору" loading="lazy" decoding="async"><span class="bundle-savings">Економія 500 ₴</span></div>
+          <div class="bundle-body"><h3>Комплект «Точний колір»</h3><p>Хаб Thunderbolt 4 Studio Dock і налаштування монітора колориметром.</p><div class="bundle-foot"><span class="bundle-price">7 100 ₴ <del>7 600 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-head"><div><h2>Часті питання</h2><p>Короткі відповіді про замовлення, послуги та гарантію.</p></div></div>
+      <div class="faq-grid">
+        <details class="faq-item"><summary>Чи можна замовити лише послугу без купівлі техніки?</summary><p>Так, калібрування монітора та кабель-менеджмент можна замовити окремо — майстер приїде за узгодженою адресою.</p></details>
+        <details class="faq-item"><summary>Як швидко приїжджає майстер по Києву?</summary><p>Зазвичай майстер приїжджає протягом 24 годин. Точний час узгодимо під час оформлення замовлення.</p></details>
+        <details class="faq-item"><summary>На що поширюється гарантія 24 місяці?</summary><p>Гарантія поширюється на техніку та виконані сервісні роботи. Умови й винятки зазначаються в замовленні.</p></details>
+      </div>
+    </section>
+
+    <section class="section cta"><div><h2>Готові оновити робочий простір?</h2><p>Переходьте до оформлення замовлення або перегляньте повний каталог товарів і послуг.</p></div><div class="cta-actions"><button type="button" class="btn primary" data-go-cart>Перейти до оформлення</button><button type="button" class="btn" data-go-store>Увесь каталог</button></div></section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="brand-mark">K</span><div><strong>KVANT</strong><br><span>Техніка та сервіс для робочого простору</span></div></div>
+      <nav class="footer-links" aria-label="Додаткові посилання">
+        <a href="Help.page.html">Довідка та конфіденційність</a>
+        <a href="#catalog">Каталог</a><a href="#features">Послуги майстра</a><a href="#faq">Доставка й гарантія</a><a href="#reviews">Відгуки</a>
+        <a href="Orders.page.html" data-orders-link>Історія замовлень</a><a href="Profile.page.html" data-profile-link>Налаштування</a><a href="Auth.page.html" data-account-link>Вхід</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const welcomeAlert = document.getElementById('welcome-alert');
+    const closeWelcomeAlert = () => {
+      welcomeAlert.classList.remove('is-visible');
+      welcomeAlert.setAttribute('aria-hidden', 'true');
+    };
+    welcomeAlert.querySelector('.welcome-alert__close').addEventListener('click', closeWelcomeAlert);
+    window.setTimeout(() => {
+      welcomeAlert.classList.add('is-visible');
+      welcomeAlert.setAttribute('aria-hidden', 'false');
+    }, 4000);
+
+    const cartKey = 'kvant-cart';
+    const getItemLimit = (type) => type === 'Послуга' ? 1 : 10;
+    const getCart = () => {
+      const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+      const normalized = cart
+        .map((item) => ({ ...item, quantity: Math.min(Math.max(Number(item.quantity) || 0, 1), getItemLimit(item.type)) }))
+        .filter((item) => item.quantity > 0);
+      if (JSON.stringify(normalized) !== JSON.stringify(cart)) saveCart(normalized);
+      return normalized;
+    };
+    const saveCart = (cart) => localStorage.setItem(cartKey, JSON.stringify(cart));
+
+    try {
+      const customProducts = KvantCatalog.getCustomProducts();
+      const catalog = document.querySelector('.catalog');
+      customProducts.forEach((item) => {
+        const product = document.createElement('article');
+        product.className = 'product';
+        product.dataset.id = item.id;
+        product.dataset.name = item.name;
+        product.dataset.price = String(item.price);
+        product.dataset.type = 'Товар';
+        product.dataset.customProduct = 'true';
+        product.innerHTML = '<span class="product-tag">Власний товар</span><div class="product-image"></div><div class="product-body"><div class="product-title"></div><div class="product-desc"></div><div class="product-foot"><span class="price"></span><button class="mini-btn" data-add>В кошик</button></div></div>';
+        product.querySelector('.product-title').textContent = item.name;
+        product.querySelector('.product-desc').textContent = item.description;
+        product.querySelector('.price').textContent = `${new Intl.NumberFormat('uk-UA').format(item.price)} ₴`;
+        const image = product.querySelector('.product-image');
+        if (item.image) {
+          const imageElement = document.createElement('img');
+          imageElement.src = item.image;
+          imageElement.alt = item.name;
+          imageElement.loading = 'lazy';
+          imageElement.decoding = 'async';
+          image.appendChild(imageElement);
+        }
+        catalog.appendChild(product);
+      });
+    } catch (error) {
+      console.error('Unable to load custom KVANT products on the home page.', error);
+      const notice = document.querySelector('#custom-products-error');
+      notice.textContent = `Не вдалося завантажити власні товари: ${error.message}`;
+      notice.hidden = false;
+    }
+
+    function updateCartCount() {
+      const count = KvantAuth.isAuthenticated() ? getCart().reduce((sum, item) => sum + item.quantity, 0) : 0;
+      document.querySelectorAll('.cart-count').forEach((node) => node.textContent = count);
+    }
+
+    function renderProductReviewStatus() {
+      const container = document.querySelector('#product-review-status');
+      try {
+        const session = KvantAuth.getSession();
+        const ownerEmail = session ? session.email.toLowerCase() : '';
+        const requests = ownerEmail
+          ? KvantCatalog.getProductRequests().filter((request) => request.ownerEmail.toLowerCase() === ownerEmail)
+          : [];
+        const notifications = ownerEmail
+          ? KvantCatalog.getProductReviewNotifications().filter((item) => item.ownerEmail.toLowerCase() === ownerEmail)
+          : [];
+        container.replaceChildren();
+
+        requests.forEach((request) => {
+          const item = document.createElement('div');
+          item.className = 'product-review-status-item';
+          const remainingSeconds = Math.max(0, Math.ceil((Date.parse(request.reviewAt) - Date.now()) / 1000));
+          const message = document.createElement('p');
+          message.textContent = `Заявка «${request.product.name}» на перевірці. Залишилося приблизно ${remainingSeconds} с.`;
+          const cancel = document.createElement('button');
+          cancel.type = 'button';
+          cancel.textContent = 'Скасувати';
+          cancel.addEventListener('click', () => KvantCatalog.cancelProductRequest(request.id, ownerEmail));
+          item.append(message, cancel);
+          container.appendChild(item);
+        });
+
+        notifications.forEach((notification) => {
+          const item = document.createElement('div');
+          item.className = 'product-review-status-item';
+          item.dataset.kind = notification.outcome === 'rejected' ? 'rejected' : 'approved';
+          const message = document.createElement('p');
+          message.textContent = notification.outcome === 'approved'
+            ? `Товар «${notification.productName}» пройшов перевірку та опублікований.`
+            : `Товар «${notification.productName}» відхилено й заявку видалено: ${notification.reason}`;
+          const dismiss = document.createElement('button');
+          dismiss.type = 'button';
+          dismiss.textContent = 'Закрити';
+          dismiss.setAttribute('aria-label', `Закрити сповіщення про товар ${notification.productName}`);
+          dismiss.addEventListener('click', () => KvantCatalog.dismissProductReviewNotification(notification.id, ownerEmail));
+          item.append(message, dismiss);
+          container.appendChild(item);
+        });
+      } catch (error) {
+        console.error('Unable to render KVANT product review status on the home page.', error);
+        container.textContent = `Не вдалося завантажити стан перевірки товарів: ${error.message}`;
+      }
+    }
+
+    function updateProductLimit(product) {
+      const addButton = product.querySelector('[data-add]');
+      const authenticated = KvantAuth.isAuthenticated();
+      const item = authenticated ? getCart().find((entry) => entry.id === product.dataset.id) : null;
+      const limit = getItemLimit(product.dataset.type);
+      const reached = item && item.quantity >= limit;
+      const quantity = item ? item.quantity : 0;
+      addButton.disabled = Boolean(reached);
+      addButton.textContent = reached ? `Ліміт ${limit}` : (product.dataset.type === 'Послуга' ? 'Замовити' : 'В кошик');
+      addButton.title = !authenticated ? 'Увійдіть, щоб додати товар або послугу до кошика' : (reached ? `Максимум: ${limit}` : '');
+      let limitLabel = product.querySelector('.limit-label');
+      if (!limitLabel) {
+        limitLabel = document.createElement('small');
+        limitLabel.className = 'limit-label';
+        const productBody = product.querySelector('.product-body');
+        productBody.insertBefore(limitLabel, product.querySelector('.product-foot'));
+      }
+      limitLabel.textContent = reached ? `Ліміт досягнуто · ${limit}/${limit}` : `${quantity}/${limit}`;
+      limitLabel.className = `limit-label${reached ? ' reached' : ''}`;
+      limitLabel.hidden = !item;
+    }
+
+    document.querySelectorAll('.product[data-id]').forEach((product) => {
+      const addButton = product.querySelector('[data-add]');
+      addButton.addEventListener('click', () => {
+        if (product.dataset.type === 'Послуга') {
+          const target = `Booking.page.html#service=${encodeURIComponent(product.dataset.id)}`;
+          if (!KvantAuth.requireAuth(target, 'Увійдіть, щоб записатися на виїзд майстра.')) return;
+          window.location.href = target;
+          return;
+        }
+        if (!KvantAuth.requireAuth(`Home.page.html#add=${product.dataset.id}`, 'Увійдіть, щоб додавати товари та послуги до кошика.')) return;
+        const cart = getCart();
+        const item = cart.find((entry) => entry.id === product.dataset.id);
+        const limit = getItemLimit(product.dataset.type);
+        if (item && item.quantity >= limit) return;
+        if (item) item.quantity += 1;
+        else cart.push({ id: product.dataset.id, name: product.dataset.name, price: Number(product.dataset.price), type: product.dataset.type, quantity: 1 });
+        saveCart(cart);
+        updateCartCount();
+        document.querySelectorAll('.product[data-id]').forEach(updateProductLimit);
+        updateProductLimit(product);
+        addButton.classList.add('added');
+        addButton.textContent = 'Додано';
+        window.setTimeout(() => {
+          addButton.classList.remove('added');
+          addButton.textContent = product.dataset.type === 'Послуга' ? 'Замовити' : 'В кошик';
+        }, 900);
+      });
+    });
+
+    document.querySelectorAll('[data-cart-link]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (KvantAuth.requireAuth('Cart.page.html', 'Увійдіть, щоб переглянути кошик і оформити замовлення.')) {
+          window.location.href = 'Cart.page.html';
+        }
+      });
+    });
+
+    const authSession = KvantAuth.getSession();
+    document.querySelectorAll('[data-account-link]').forEach((accountLink) => {
+      if (authSession && authSession.name) {
+        accountLink.href = 'Profile.page.html';
+        accountLink.textContent = 'Кабінет';
+        accountLink.setAttribute('aria-label', `Кабінет користувача ${authSession.name}`);
+      }
+      accountLink.addEventListener('click', () => {
+        if (!KvantAuth.isAuthenticated()) {
+          KvantAuth.clearPendingAuth();
+          KvantAuth.setReturnTarget('Home.page.html');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-go-store]').forEach((button) => {
+      button.addEventListener('click', () => window.location.href = 'Store.page.html');
+    });
+
+    document.querySelectorAll('[data-orders-link]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (KvantAuth.requireAuth('Orders.page.html', 'Історія замовлень доступна лише після входу.')) {
+          window.location.href = 'Orders.page.html';
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-profile-link]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (KvantAuth.requireAuth('Profile.page.html', 'Профіль і налаштування доступні лише після входу.')) {
+          window.location.href = 'Profile.page.html';
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-go-cart]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (KvantAuth.requireAuth('Cart.page.html', 'Увійдіть, щоб оформити замовлення.')) {
+          window.location.href = 'Cart.page.html';
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-go-catalog]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const products = [...document.querySelectorAll('.product')];
+    document.querySelectorAll('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((candidate) => {
+          const active = candidate === tab;
+          candidate.classList.toggle('active', active);
+          candidate.setAttribute('aria-pressed', String(active));
+        });
+
+        const filter = tab.dataset.filter;
+        products.forEach((product) => {
+          product.hidden = filter !== 'Усі' && product.dataset.type !== filter;
+        });
+      });
+    });
+
+    document.querySelectorAll('.nav a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.querySelectorAll('.section, .hero-card').forEach((element) => {
+      element.classList.add('reveal');
+    });
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((element, index) => {
+        element.style.transitionDelay = `${Math.min(index * 45, 180)}ms`;
+        revealObserver.observe(element);
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+    }
+
+    updateCartCount();
+    document.querySelectorAll('.product[data-id]').forEach(updateProductLimit);
+    renderProductReviewStatus();
+    window.setInterval(renderProductReviewStatus, 1000);
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'kvant-custom-products') window.location.reload();
+      if (event.key === 'kvant-product-requests' || event.key === 'kvant-product-review-notifications') {
+        renderProductReviewStatus();
+      }
+    });
+    window.addEventListener('kvant-product-reviews-updated', renderProductReviewStatus);
+    window.addEventListener('kvant-custom-products-updated', () => window.location.reload());
+
+    const pendingAdd = /^#add=([a-z0-9-]+)$/.exec(window.location.hash);
+    if (pendingAdd && KvantAuth.isAuthenticated()) {
+      const product = document.querySelector(`.product[data-id="${pendingAdd[1]}"]`);
+      history.replaceState(null, '', 'Home.page.html#catalog');
+      if (product) product.querySelector('[data-add]').click();
+    }
+  </script>
+</body>
+</html>

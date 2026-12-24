@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVANT · Запис на виїзд майстра</title>
+  <style>
+    :root { --red:#a20a27; --red-dark:#82051b; --ink:#202124; --muted:#777; --line:#e5e3de; --paper:#f8f7f5; }
+    * { box-sizing:border-box; min-width:0; }
+    html,body { margin:0; max-width:100%; overflow-x:hidden; }
+    body { background:var(--paper); color:var(--ink); font:10px "Segoe UI",Arial,sans-serif; }
+    button,input,textarea,select { font:inherit; }
+    button { cursor:pointer; }
+    .topbar { height:54px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:0 20px; background:#fff; border-bottom:1px solid #eceae6; }
+    .back-link,.orders-link { color:#555; text-decoration:none; }
+    .back-link { justify-self:start; padding:7px 10px; border:1px solid var(--line); border-radius:5px; }
+    .orders-link { justify-self:end; }
+    .brand { display:flex; align-items:center; gap:7px; color:inherit; text-decoration:none; font:700 12px Georgia,"Times New Roman",serif; }
+    .brand-mark { width:21px; height:21px; display:grid; place-items:center; background:var(--red); color:#fff; font-size:11px; }
+    main { max-width:1100px; margin:auto; padding:18px 24px 28px; }
+    .page-heading { padding-bottom:14px; border-bottom:1px solid var(--line); }
+    h1 { margin:0; font:700 23px/1.2 Georgia,"Times New Roman",serif; letter-spacing:-.4px; }
+    .subtitle { margin:5px 0 0; color:var(--muted); line-height:1.5; }
+    .booking-layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(250px,.85fr); gap:16px; align-items:start; padding-top:16px; }
+    .booking-main { display:grid; gap:13px; }
+    .panel { padding:14px; border:1px solid var(--line); border-radius:7px; background:#fff; }
+    .panel h2 { margin:0 0 10px; font:700 13px Georgia,"Times New Roman",serif; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .service-option { display:flex; flex-direction:column; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); text-align:left; }
+    .service-option[aria-pressed="true"] { border:1.5px solid var(--red); box-shadow:0 0 0 1px var(--red); }
+    .service-option img { display:block; width:100%; height:96px; object-fit:cover; background:#f0efec; }
+    .service-info { display:flex; flex:1; flex-direction:column; padding:8px; }
+    .service-name { min-height:28px; font-weight:700; line-height:1.35; }
+    .service-description { min-height:26px; margin-top:3px; color:var(--muted); font-size:9px; line-height:1.35; }
+    .service-meta { display:flex; justify-content:space-between; gap:5px; margin-top:8px; color:#555; font-size:9px; }
+    .service-meta strong { color:var(--red); }
+    .date-list,.slot-list { display:flex; flex-wrap:wrap; gap:7px; }
+    .date-option,.slot-option { min-height:32px; padding:0 10px; border:1px solid var(--line); border-radius:5px; background:#faf9f7; color:#444; }
+    .date-option[aria-pressed="true"],.slot-option[aria-pressed="true"] { border-color:var(--red); background:var(--red); color:#fff; }
+    .slot-option:disabled { color:#aaa; background:#f0efec; text-decoration:line-through; cursor:not-allowed; }
+    .sub-label { margin:11px 0 6px; color:#555; font-size:9px; font-weight:700; }
+    .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .engineer-field { margin-top:10px; }
+    .field { display:grid; gap:4px; }
+    .field.wide { grid-column:1/-1; }
+    .field label { color:#555; font-size:9px; }
+    .field input,.field textarea,.field select { width:100%; min-height:34px; padding:8px; border:1px solid var(--line); border-radius:5px; background:#fbfaf8; color:var(--ink); }
+    .field textarea { min-height:54px; resize:vertical; }
+    .field input:focus,.field textarea:focus,.field select:focus { outline:2px solid rgba(162,10,39,.2); border-color:var(--red); }
+    .field input.invalid { border-color:var(--red); }
+    .summary { position:sticky; top:12px; }
+    .summary h2 { padding-bottom:10px; border-bottom:1px solid #eee; }
+    .summary-line { display:flex; justify-content:space-between; gap:10px; padding:5px 0; color:#666; }
+    .summary-line strong { color:var(--ink); text-align:right; }
+    .summary-total { display:flex; justify-content:space-between; margin-top:7px; padding-top:10px; border-top:1px solid var(--line); font-size:12px; font-weight:800; }
+    .summary-total strong { color:var(--red); }
+    .confirm-button { width:100%; min-height:38px; margin-top:12px; border:0; border-radius:5px; background:var(--red); color:#fff; font-weight:800; }
+    .confirm-button:hover { background:var(--red-dark); }
+    .confirm-button:disabled { background:#999; cursor:not-allowed; }
+    .status { min-height:14px; margin:9px 0 0; color:#087a55; font-size:9px; line-height:1.5; }
+    .status[data-kind="error"] { color:var(--red); }
+    .payment-note { margin:9px 0 0; color:var(--muted); font-size:9px; line-height:1.5; text-align:center; }
+    .site-footer { display:flex; justify-content:space-between; gap:10px; padding:14px 0 0; margin-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:9px; }
+    @media(max-width:700px) { main { padding-inline:14px; } .booking-layout { grid-template-columns:1fr; } .summary { position:static; grid-row:1; } .service-option img { height:82px; } }
+    @media(max-width:480px) { .topbar { grid-template-columns:1fr auto; padding:0 12px; } .brand { grid-column:1; grid-row:1; justify-self:center; } .back-link { position:absolute; left:10px; width:28px; overflow:hidden; white-space:nowrap; padding:6px; } .orders-link { grid-column:2; grid-row:1; } main { padding-inline:10px; } .page-heading { padding-top:4px; } h1 { font-size:21px; } .panel { padding:10px; } .service-grid { grid-template-columns:1fr; } .service-option { display:grid; grid-template-columns:90px 1fr; min-height:92px; } .service-option img { width:90px; height:100%; min-height:92px; } .service-name,.service-description { min-height:0; } .service-meta { margin-top:auto; padding-top:5px; } .field-grid { grid-template-columns:1fr; } .field.wide { grid-column:auto; } .date-option,.slot-option { flex:1 1 43%; } .site-footer { flex-direction:column; } }
+  </style>
+  <script src="Auth.js" data-require-auth data-return-to="Booking.page.html" data-auth-reason="Запис на виїзд майстра доступний після входу."></script>
+  <script src="Language.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="Store.page.html">← До каталогу</a>
+    <a class="brand" href="Home.page.html" aria-label="На головну сторінку KVANT"><span class="brand-mark">K</span><span>KVANT · Запис на виїзд майстра</span></a>
+    <a class="orders-link" href="Orders.page.html">Історія візитів</a>
+  </header>
+  <main>
+    <section class="page-heading">
+      <h1>Запис на виїзд майстра</h1>
+      <p class="subtitle">Оберіть сервісну послугу, дату, зручний часовий слот та адресу в Києві.</p>
+    </section>
+    <div class="booking-layout">
+      <div class="booking-main">
+        <section class="panel" aria-labelledby="service-heading">
+          <h2 id="service-heading">1. Оберіть сервісну послугу</h2>
+          <div class="service-grid" id="service-options"></div>
+        </section>
+        <section class="panel" aria-labelledby="date-heading">
+          <h2 id="date-heading">2. Дата, час та інженер</h2>
+          <div class="sub-label">Дата візиту</div>
+          <div class="date-list" id="date-options" role="group" aria-label="Доступні дати"></div>
+          <div class="sub-label">Часовий слот</div>
+          <div class="slot-list" id="slot-options" role="group" aria-label="Доступні часові слоти"></div>
+          <div class="field engineer-field">
+            <label for="engineer">Оберіть майстра</label>
+            <select id="engineer">
+              <option>Максим Савченко</option>
+              <option>Андрій Мельник</option>
+              <option>Ірина Коваль</option>
+            </select>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="address-heading">
+          <h2 id="address-heading">3. Адреса та деталі простору</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="customer-name">Ім’я та прізвище</label>
+              <input id="customer-name" autocomplete="name" minlength="5" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="customer-phone">Телефон</label>
+              <input id="customer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 67 123 45 67" maxlength="24" required>
+            </div>
+            <div class="field wide">
+              <label for="city">Місто</label>
+              <input id="city" value="Київ" maxlength="80" required>
+            </div>
+            <div class="field wide">
+              <label for="address">Адреса виїзду в Києві</label>
+              <input id="address" autocomplete="street-address" placeholder="вул. Рейтарська, 19, кв. 4" minlength="5" maxlength="180" required>
+            </div>
+            <div class="field wide">
+              <label for="notes">Примітка для майстра</label>
+              <textarea id="notes" maxlength="240" placeholder="Наприклад, модель монітора, тип столу або інші деталі"></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+      <aside class="panel summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Деталі запису</h2>
+        <div class="summary-line"><span>Послуга</span><strong id="summary-service"></strong></div>
+        <div class="summary-line"><span>Тривалість</span><strong id="summary-duration"></strong></div>
+        <div class="summary-line"><span>Дата і час</span><strong id="summary-date"></strong></div>
+        <div class="summary-line"><span>Майстер</span><strong id="summary-engineer"></strong></div>
+        <div class="summary-line"><span>Виїзд по Києву</span><strong>Безкоштовно</strong></div>
+        <div class="summary-total"><span>Разом</span><strong id="summary-price"></strong></div>
+        <button type="button" class="confirm-button" id="confirm-booking">Підтвердити візит</button>
+        <p class="status" id="booking-status" role="status" aria-live="polite"></p>
+        <p class="payment-note">Запис зберігається лише в цьому браузері — сайт не надсилає заявку майстру й не списує оплату.</p>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>KVANT — техніка та сервіс для робочого простору</span><span>Виїзд майстра по Києву</span></footer>
+  </main>
+  <script>
+    (() => {
+      const services = [
+        { id:'monitor-calibration', name:'Калібрування монітора', description:'Профілювання sRGB та P3, точні кольори на екрані.', duration:60, price:1400, image:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80' },
+        { id:'desk-montage', name:'Монтаж і кабель-менеджмент', description:'Кріплення монітора та прихована укладка дротів.', duration:90, price:2100, image:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80' },
+        { id:'visit-package', name:'Комплекс «Під ключ»', description:'Монтаж, калібрування та налаштування робочого місця.', duration:120, price:3200, image:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80' },
+        { id:'desk-diagnostics', name:'Діагностика робочого місця', description:'Перевірка кабелів, моніторів, світла й ергономіки.', duration:45, price:800, image:'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80' },
+        { id:'ergonomic-tuning', name:'Ергономічне налаштування', description:'Висота монітора, столу та розташування обладнання.', duration:90, price:1800, image:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80' },
+        { id:'wire-cleanup', name:'Чистка кабельної системи', description:'Упорядкування підключень і перевірка кабелів.', duration:60, price:950, image:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80' }
+      ];
+      const slots = ['09:30 - 11:00', '11:30 - 13:00', '14:00 - 15:30', '16:30 - 18:00'];
+      const servicesElement = document.querySelector('#service-options');
+      const dateElement = document.querySelector('#date-options');
+      const slotElement = document.querySelector('#slot-options');
+      const engineerElement = document.querySelector('#engineer');
+      const statusElement = document.querySelector('#booking-status');
+      let selectedService = services[0];
+      let selectedDate = '';
+      let selectedTime = slots[0];
+
+      const money = (value) => `${new Intl.NumberFormat('uk-UA').format(value)} ₴`;
+      const displayDate = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('uk-UA', { weekday:'short', day:'numeric', month:'short' });
+      const localDateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      const setStatus = (message, kind) => {
+        statusElement.textContent = message;
+        statusElement.dataset.kind = kind || 'success';
+      };
+
+      const requestedService = /^#service=([a-z0-9-]+)$/.exec(window.location.hash);
+      if (requestedService) {
+        const found = services.find((service) => service.id === requestedService[1]);
+        if (found) selectedService = found;
+        else setStatus('Послугу не знайдено. Оберіть варіант зі списку.', 'error');
+      }
+
+      function renderServices() {
+        servicesElement.replaceChildren();
+        services.forEach((service) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'service-option';
+          button.setAttribute('aria-pressed', String(service.id === selectedService.id));
+          const image = document.createElement('img');
+          image.src = service.image;
+          image.alt = '';
+          image.loading = 'lazy';
+          const info = document.createElement('span');
+          info.className = 'service-info';
+          const name = document.createElement('span');
+          name.className = 'service-name';
+          name.textContent = service.name;
+          const description = document.createElement('span');
+          description.className = 'service-description';
+          description.textContent = service.description;
+          const meta = document.createElement('span');
+          meta.className = 'service-meta';
+          const duration = document.createElement('span');
+          duration.textContent = `~${service.duration} хв`;
+          const price = document.createElement('strong');
+          price.textContent = money(service.price);
+          meta.append(duration, price);
+          info.append(name, description, meta);
+          button.append(image, info);
+          button.addEventListener('click', () => {
+            selectedService = service;
+            renderServices();
+            renderSummary();
+          });
+          servicesElement.appendChild(button);
+        });
+      }
+
+      function makeDateOptions() {
+        const dates = [];
+        const current = new Date();
+        current.setHours(12, 0, 0, 0);
+        while (dates.length < 5) {
+          current.setDate(current.getDate() + 1);
+          if (current.getDay() !== 0) dates.push(new Date(current));
+        }
+        selectedDate = localDateKey(dates[0]);
+        dates.forEach((date) => {
+          const value = localDateKey(date);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'date-option';
+          button.dataset.date = value;
+          button.setAttribute('aria-pressed', String(value === selectedDate));
+          button.textContent = displayDate(value);
+          button.addEventListener('click', () => {
+            selectedDate = value;
+            dateElement.querySelectorAll('button').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+            renderSlots();
+            renderSummary();
+          });
+          dateElement.appendChild(button);
+        });
+      }
+
+      function renderSlots() {
+        slotElement.replaceChildren();
+        const engineer = engineerElement.value;
+        const bookings = window.KvantBookings.getServiceBookings();
+        slots.forEach((slot) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'slot-option';
+          button.textContent = slot;
+          const occupied = bookings.some((booking) => booking.status === 'scheduled'
+            && booking.date === selectedDate && booking.time === slot && booking.engineer === engineer);
+          button.disabled = occupied;
+          button.setAttribute('aria-pressed', String(slot === selectedTime && !occupied));
+          if (occupied) button.title = 'Цей час у майстра вже заброньовано';
+          button.addEventListener('click', () => {
+            selectedTime = slot;
+            slotElement.querySelectorAll('button').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+            setStatus('', '');
+            renderSummary();
+          });
+          slotElement.appendChild(button);
+        });
+        if (slotElement.querySelectorAll('button:not(:disabled)').length === 0) {
+          setStatus('На цю дату в майстра немає вільних слотів. Оберіть іншу дату або майстра.', 'error');
+        } else if (slotElement.querySelector('.slot-option[aria-pressed="true"]') === null) {
+          selectedTime = [...slotElement.querySelectorAll('button:not(:disabled)')][0].textContent;
+          slotElement.querySelector('.slot-option:not(:disabled)').setAttribute('aria-pressed', 'true');
+        }
+      }
+
+      function renderSummary() {
+        document.querySelector('#summary-service').textContent = selectedService.name;
+        document.querySelector('#summary-duration').textContent = `~${selectedService.duration} хв`;
+        document.querySelector('#summary-date').textContent = `${displayDate(selectedDate)}, ${selectedTime}`;
+        document.querySelector('#summary-engineer').textContent = engineerElement.value;
+        document.querySelector('#summary-price').textContent = money(selectedService.price);
+        document.querySelector('#confirm-booking').textContent = `Зберегти запис — ${money(selectedService.price)}`;
+      }
+
+      const profile = (() => {
+        try { return JSON.parse(localStorage.getItem('kvant-profile') || 'null') || {}; }
+        catch (error) {
+          console.error('Unable to load saved KVANT profile for service booking.', error);
+          return {};
+        }
+      })();
+      const session = window.KvantAuth.getSession();
+      document.querySelector('#customer-name').value = profile.name || (session && session.name) || '';
+      document.querySelector('#customer-phone').value = profile.phone || '';
+      if (profile.address) document.querySelector('#address').value = profile.address;
+      if (profile.city) document.querySelector('#city').value = profile.city;
+
+      makeDateOptions();
+      renderServices();
+      renderSlots();
+      renderSummary();
+      engineerElement.addEventListener('change', () => { renderSlots(); renderSummary(); });
+
+      document.querySelector('#confirm-booking').addEventListener('click', () => {
+        if (!window.KvantAuth.isAuthenticated()) {
+          window.KvantAuth.requireAuth('Booking.page.html', 'Увійдіть, щоб підтвердити запис на виїзд.');
+          return;
+        }
+        const name = document.querySelector('#customer-name');
+        const phone = document.querySelector('#customer-phone');
+        const city = document.querySelector('#city');
+        const address = document.querySelector('#address');
+        const fields = [name, phone, city, address];
+        fields.forEach((field) => field.classList.remove('invalid'));
+        const normalizedPhone = phone.value.replace(/[\s()-]/g, '');
+        const invalid = [];
+        if (name.value.trim().length < 5) invalid.push(name);
+        if (!/^\+[1-9]\d{7,14}$/.test(normalizedPhone)) invalid.push(phone);
+        if (city.value.trim().length < 2) invalid.push(city);
+        if (address.value.trim().length < 5) invalid.push(address);
+        if (invalid.length) {
+          invalid.forEach((field) => field.classList.add('invalid'));
+          invalid[0].focus();
+          setStatus('Перевірте ім’я, міжнародний номер телефону та адресу виїзду.', 'error');
+          return;
+        }
+        const slotButton = [...slotElement.querySelectorAll('button')].find((button) => button.textContent === selectedTime);
+        if (!slotButton || slotButton.disabled) {
+          setStatus('Обраний часовий слот більше недоступний. Виберіть інший.', 'error');
+          renderSlots();
+          return;
+        }
+        const randomBytes = window.crypto.getRandomValues(new Uint8Array(16));
+        const id = `visit-${Array.from(randomBytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
+        const booking = {
+          id,
+          serviceId:selectedService.id,
+          serviceName:selectedService.name,
+          price:selectedService.price,
+          date:selectedDate,
+          time:selectedTime,
+          engineer:engineerElement.value,
+          customerName:name.value.trim(),
+          phone:normalizedPhone,
+          city:city.value.trim(),
+          address:address.value.trim(),
+          notes:document.querySelector('#notes').value.trim(),
+          ownerEmail:window.KvantAuth.getSession().email.toLowerCase(),
+          status:'scheduled',
+          createdAt:new Date().toISOString()
+        };
+        try {
+          window.KvantBookings.createServiceBooking(booking);
+          document.querySelector('#confirm-booking').disabled = true;
+          setStatus(`Запис збережено локально. Номер: ${id.slice(-8).toUpperCase()}. Це не є підтвердженням від майстра.`, 'success');
+        } catch (error) {
+          setStatus(error.message, 'error');
+          renderSlots();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

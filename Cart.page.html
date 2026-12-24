@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KVANT - Оформлення замовлення</title>
+  <style>
+    :root {
+      --burgundy: #a20a27;
+      --burgundy-dark: #82051b;
+      --ink: #202124;
+      --muted: #687080;
+      --line: #deddd9;
+      --page: #f6f6f4;
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    img, input, button { max-width: 100%; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8px;
+    }
+
+    button, input { font: inherit; }
+
+    .topbar {
+      height: 54px;
+      background: #fff;
+      border-bottom: 1px solid #eceae6;
+      display: grid;
+      grid-template-columns: 180px 1fr 180px;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .back-button {
+      width: 78px;
+      height: 25px;
+      border: 1px solid #dfdfdc;
+      border-radius: 4px;
+      background: #fff;
+      color: #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 8px;
+    }
+
+    .back-arrow {
+      width: 6px;
+      height: 6px;
+      border-left: 1px solid #777;
+      border-bottom: 1px solid #777;
+      transform: rotate(45deg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-self: center;
+      gap: 7px;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand:focus-visible {
+      outline: 2px solid var(--burgundy);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .brand-mark {
+      width: 21px;
+      height: 21px;
+      background: var(--burgundy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font: 700 11px Georgia, serif;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .schedule {
+      justify-self: end;
+      color: #777;
+      font-size: 7px;
+      text-align: right;
+    }
+
+    .profile-link {
+      justify-self: end;
+      min-height: 26px;
+      border: 0;
+      background: transparent;
+      color: #555;
+      font-size: 8px;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      justify-self:end;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    main { padding: 0 28px 24px; }
+
+    .page-heading {
+      height: 70px;
+      padding-top: 11px;
+      border-bottom: 1px solid #dfdedb;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      line-height: 27px;
+      letter-spacing: -0.7px;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      color: #777;
+      font-size: 7.5px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 456px) 256px;
+      gap: 13px;
+      align-items: start;
+      padding-top: 17px;
+      max-width: 725px;
+    }
+
+    .left-column {
+      display: grid;
+      gap: 12px;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid #deddd9;
+      border-radius: 6px;
+      padding: 11px 13px 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+    }
+
+    .cart-panel { min-height: 144px; height: auto; }
+
+    .cart-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 24px;
+      margin-top: -2px;
+    }
+
+    .cart-heading-title {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .cart-heading-title small {
+      color: #777;
+      font-size: 7px;
+    }
+
+    .clear-cart {
+      border: 0;
+      background: transparent;
+      color: var(--burgundy);
+      font-size: 7.5px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .clear-cart:disabled {
+      color: #aaa;
+      cursor: default;
+    }
+
+    .empty-cart {
+      min-height: 92px;
+      border: 1px dashed #ddd;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #777;
+      margin-top: 7px;
+      padding: 10px;
+    }
+
+    .field input.invalid,
+    .promo input.invalid {
+      border-color: #c91f37;
+      background: #fff8f8;
+    }
+
+    .radio-option,
+    .time-option,
+    .promo button,
+    .checkout-button,
+    .stepper button,
+    .delete,
+    .back-button {
+      cursor: pointer;
+    }
+
+    .radio-option input:focus-visible + .radio-dot,
+    .time-option:focus-visible,
+    .checkout-button:focus-visible,
+    .promo button:focus-visible,
+    .stepper button:focus-visible,
+    .delete:focus-visible,
+    .back-button:focus-visible {
+      outline: 2px solid var(--burgundy);
+      outline-offset: 2px;
+    }
+
+    .checkout-button:disabled {
+      background: #aaa;
+      cursor: default;
+    }
+
+    .checkout-button.processing {
+      background: #202124;
+      cursor: wait;
+    }
+
+    .checkout-button.success {
+      background: #0a8a62;
+      cursor: default;
+    }
+
+    .checkout-button.processing::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 6px;
+      border: 1.5px solid rgba(255,255,255,.45);
+      border-top-color: #fff;
+      border-radius: 50%;
+      vertical-align: -1px;
+      animation: checkout-spin .7s linear infinite;
+    }
+
+    @keyframes checkout-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .promo-status {
+      min-height: 12px;
+      margin: 3px 0 0;
+      color: #777;
+      font-size: 7px;
+    }
+
+    .promo-status.success { color: #0a8a62; }
+    .promo-status.error { color: #c91f37; }
+
+    .order-status {
+      min-height: 14px;
+      margin: 4px 0 0;
+      color: #777;
+      text-align: center;
+      font-size: 7.5px;
+    }
+
+    .order-status.success { color: #0a8a62; }
+    .order-status.error { color: #c91f37; }
+
+    html { scroll-behavior:smooth; }
+    .topbar { box-shadow:0 1px 0 rgba(32,33,36,.04); }
+    .brand, .back-button, .clear-cart, .radio-option, .time-option, .promo button, .checkout-button, .stepper button, .delete {
+      transition:color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .brand:hover .brand-mark { transform:rotate(-4deg) scale(1.04); }
+    .brand-mark { transition:transform .18s ease; }
+    .back-button:hover, .time-option:hover, .promo button:hover { border-color:#b8b6b0; background:#f9f9f7; }
+    .back-button:active, .time-option:active, .promo button:active, .checkout-button:active { transform:scale(.98); }
+    .radio-option { cursor:pointer; transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease, background-color .18s ease; }
+    .radio-option:hover { border-color:#c8c5be; transform:translateY(-1px); }
+    .radio-option.selected { animation:option-select .22s ease both; }
+    .panel { transition:box-shadow .22s ease, border-color .22s ease; }
+    .panel:hover { border-color:#dddacf; }
+    .cart-item { animation:cart-row-in .28s cubic-bezier(.2,.75,.25,1) both; transition:background-color .18s ease, border-color .18s ease; }
+    .cart-item:hover { background:#fcfcfb; border-color:#dddacf; }
+    .field input, .promo input { transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+    .field input:focus, .promo input:focus { border-color:#aaa79f; box-shadow:0 0 0 3px rgba(162,10,39,.06); outline:0; }
+    .checkout-button:not(:disabled):hover {
+      background:var(--burgundy-dark) !important;
+      color:#fff !important;
+      transform:translateY(-1px);
+      box-shadow:0 6px 14px rgba(162,10,39,.18);
+    }
+    .checkout-button.processing:hover,
+    .checkout-button.success:hover,
+    .checkout-button:disabled:hover {
+      background: #202124;
+      color: #fff;
+      transform: none;
+    }
+    .checkout-button.success,
+    .checkout-button.success:hover {
+      background: #0a8a62;
+      color: #fff;
+    }
+    .stepper button:hover, .delete:hover { background:#f5f5f3; }
+    .stepper button:disabled { color:#bbb; cursor:not-allowed; background:#f7f7f5; }
+    .cart-limit {
+      display:block;
+      max-width:100%;
+      margin-top:2px;
+      color:#777;
+      font-size:7px;
+      line-height:9px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .cart-limit.reached {
+      color:#a20a27;
+      font-weight:800;
+    }
+    .empty-cart { animation:cart-row-in .28s ease both; }
+
+    @keyframes cart-row-in {
+      from { opacity:0; transform:translateY(6px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes option-select {
+      from { transform:scale(.992); }
+      to { transform:scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+
+    .topbar, main, .checkout-grid, .left-column, .panel, .cart-item, .summary {
+      max-width:100%;
+      min-width:0;
+    }
+    .item-name, .cart-limit, .summary-line, .promo, .total, .checkout-button, .guarantee {
+      min-width:0;
+      max-width:100%;
+      overflow-wrap:anywhere;
+    }
+    .cart-item { overflow:hidden; }
+    .cart-limit { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    @media (max-width:430px) {
+      .cart-item { gap:4px; padding-inline:6px; }
+      .item-name { font-size:8px; }
+      .cart-limit { max-width:100%; }
+      .promo { grid-template-columns:minmax(0,1fr) 31px; }
+      .summary-line { gap:8px; }
+      .guarantee { overflow-wrap:anywhere; }
+    }
+    .honeypot {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .cart-item {
+      height: 41px;
+      border: 1px solid #ededE9;
+      border-radius: 5px;
+      display: grid;
+      grid-template-columns: 1fr 78px 70px;
+      align-items: center;
+      padding: 0 8px;
+      margin-top: 7px;
+    }
+
+    .cart-item + .cart-item { margin-top: 7px; }
+
+    .item-name {
+      min-width: 0;
+      font-size: 8.5px;
+      line-height: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-name strong {
+      font-size: 7px;
+      color: #777;
+      margin-right: 5px;
+    }
+
+    .stepper {
+      height: 25px;
+      width: 67px;
+      justify-self: end;
+      border: 1px solid #e8e7e3;
+      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 22px 23px 22px;
+      overflow: hidden;
+    }
+
+    .stepper button {
+      border: 0;
+      background: #fff;
+      color: #777;
+      padding: 0;
+    }
+
+    .stepper strong {
+      display: grid;
+      place-items: center;
+      height: 25px;
+      background: #f6f6f4;
+      border-left: 1px solid #eee;
+      border-right: 1px solid #eee;
+      font-size: 7.5px;
+    }
+
+    .item-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+      font-size: 8.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .delete {
+      width: 9px;
+      height: 9px;
+      position: relative;
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .delete::before,
+    .delete::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      width: 1px;
+      height: 9px;
+      background: #777;
+    }
+
+    .delete::before { transform: rotate(45deg); }
+    .delete::after { transform: rotate(-45deg); }
+
+    .contact-panel { height: 82px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 4px;
+      color: #555;
+      font-size: 7px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 25px;
+      border: 1px solid #deddd9;
+      border-radius: 4px;
+      background: #fff;
+      padding: 0 8px;
+      color: #777;
+      outline: none;
+    }
+
+    .field input::placeholder { color: #aaa; }
+
+    .delivery-panel { height: 176px; }
+
+    .delivery-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .radio-option {
+      height: 54px;
+      border: 1px solid #e2e1dd;
+      border-radius: 5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 10px 8px;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .radio-option.selected {
+      border-color: #e21e3a;
+      box-shadow: inset 0 0 0 1px #e21e3a;
+    }
+
+    .radio-option input { display: none; }
+
+    .radio-dot {
+      width: 9px;
+      height: 9px;
+      border: 1px solid #777;
+      border-radius: 50%;
+      margin-top: 1px;
+      flex: none;
+    }
+
+    .selected .radio-dot {
+      border: 3px solid var(--burgundy);
+    }
+
+    .radio-copy strong {
+      display: block;
+      color: #333;
+      font-size: 8px;
+      line-height: 10px;
+    }
+
+    .radio-copy span {
+      display: block;
+      color: #777;
+      font-size: 7px;
+      line-height: 9px;
+    }
+
+    .address-field {
+      margin-top: 8px;
+    }
+
+    .address-field input { height: 25px; }
+
+    .time-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .time-option {
+      height: 25px;
+      border: 1px solid #deddd9;
+      border-radius: 4px;
+      background: #fff;
+      color: #555;
+    }
+
+    .time-option.selected {
+      border: 0;
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .payment-panel { min-height: 82px; height: auto; }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .payment-options .radio-option {
+      min-height: 35px;
+      height: auto;
+      align-items: flex-start;
+      padding: 8px;
+    }
+    .saved-card-hint { margin-top:3px; }
+    .saved-card-hint[hidden] { display:none; }
+
+    .summary {
+      height: 324px;
+      padding: 11px 12px;
+    }
+
+    .summary-title {
+      margin: 0 0 9px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+    }
+
+    .promo {
+      display: grid;
+      grid-template-columns: 1fr 31px;
+      gap: 6px;
+    }
+
+    .promo label,
+    .summary-line label {
+      display: block;
+      color: #555;
+      font-size: 7px;
+      margin-bottom: 4px;
+    }
+
+    .promo input {
+      width: 100%;
+      height: 25px;
+      border: 1px solid #deddd9;
+      border-radius: 4px;
+      padding: 0 7px;
+    }
+
+    .promo button {
+      height: 25px;
+      align-self: end;
+      border: 0;
+      border-radius: 4px;
+      background: #ededea;
+      color: #555;
+      font-size: 7.5px;
+    }
+
+    .summary-lines {
+      margin-top: 10px;
+      padding: 8px 0;
+      border-top: 1px solid #efefec;
+      border-bottom: 1px solid #efefec;
+    }
+
+    .summary-line {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-line label {
+      margin: 0;
+      color: #777;
+    }
+
+    .free { color: #0a8a62; font-size: 7.5px; }
+
+    .total {
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .checkout-button {
+      width: 100%;
+      height: 31px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 700;
+    }
+
+    .guarantee {
+      height: 23px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      color: #777;
+      font-size: 7.5px;
+    }
+
+    .shield {
+      width: 8px;
+      height: 9px;
+      border: 1px solid #777;
+      border-radius: 5px 5px 7px 7px;
+      margin-right: 5px;
+      position: relative;
+    }
+
+    .shield::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 2px;
+      border-left: 1px solid #777;
+      border-bottom: 1px solid #777;
+      left: 2px;
+      top: 2px;
+      transform: rotate(-45deg);
+    }
+
+    @media (max-width: 620px) {
+      .topbar { min-width:0; }
+      .brand { max-width:100%; }
+      .brand-name { overflow-wrap:anywhere; }
+      .topbar { grid-template-columns: 90px 1fr 90px; padding-inline: 12px; }
+      .schedule { display: none; }
+      main { padding-inline: 12px; }
+      .checkout-grid { grid-template-columns: 1fr; }
+      .summary { grid-row: 1; }
+      .left-column, .panel, .checkout-grid { max-width:100%; }
+      .cart-item { grid-template-columns:minmax(0,1fr) 67px 70px; }
+      .item-name { overflow-wrap:anywhere; white-space:normal; }
+      .form-grid, .delivery-options, .payment-options { grid-template-columns:1fr; }
+      .contact-panel, .delivery-panel, .payment-panel { height:auto; }
+      .delivery-panel { min-height:176px; }
+      .time-options { grid-template-columns:1fr; }
+      .summary { height:auto; min-height:324px; }
+      h1, h2, h3, p, label, strong, span { overflow-wrap:anywhere; }
+    }
+    @media (max-width:430px) {
+      .topbar { grid-template-columns:72px 1fr; }
+      .brand-name { display:none; }
+      .brand { justify-self:center; }
+    }
+  </style>
+  <script src="Auth.js" data-require-auth data-return-to="Cart.page.html" data-auth-reason="Увійдіть, щоб переглянути кошик і оформити замовлення."></script>
+  <script src="Language.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="back-button" id="back-to-store"><span class="back-arrow"></span>До магазину</button>
+    <a class="brand" href="Home.page.html" aria-label="На головну сторінку KVANT">
+      <span class="brand-mark">K</span>
+      <span class="brand-name">KVANT · Оформлення замовлення</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="profile-link" data-orders-link>Історія</button>
+      <button type="button" class="profile-link" data-profile-link>Профіль / Підтримка</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-heading">
+      <h1>Кошик та оформлення замовлення</h1>
+      <p class="subtitle">Керуйте кількістю товарів і послуг, оберіть зручний час візиту та майстра доставки</p>
+    </section>
+
+    <div class="checkout-grid">
+      <div class="left-column">
+        <section class="panel cart-panel">
+          <div class="cart-heading">
+            <div class="cart-heading-title">
+              <h2 class="panel-title">Обрані позиції</h2>
+              <small>2 поз.</small>
+            </div>
+            <button type="button" class="clear-cart">Очистити кошик</button>
+          </div>
+
+          <div id="cart-items"></div>
+        </section>
+
+        <section class="panel contact-panel">
+          <h2 class="panel-title">1. Контактні дані</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label>Ім'я та прізвище</label>
+              <input id="customer-name" name="customerName" type="text" autocomplete="name" placeholder="Олена Коваленко" minlength="5" maxlength="80" pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' -]+" required>
+            </div>
+            <div class="field">
+              <label>Телефон</label>
+              <input id="customer-phone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 67 123 45 67" minlength="10" maxlength="19" required>
+            </div>
+          </div>
+          <div class="honeypot" aria-hidden="true" hidden>
+            <label for="company-website">Вебсайт компанії</label>
+            <input id="company-website" type="text" name="companyWebsite" tabindex="-1" autocomplete="off">
+          </div>
+        </section>
+
+        <section class="panel delivery-panel">
+          <h2 class="panel-title">2. Доставка та час візиту майстра</h2>
+          <div class="delivery-options">
+            <label class="radio-option selected">
+              <input type="radio" name="delivery" value="nova-poshta" checked>
+              <span class="radio-dot"></span>
+              <span class="radio-copy"><strong>Нова Пошта</strong><span>Відправимо або поштомат · Безкоштовно від 3 000 ₴</span></span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="delivery" value="courier">
+              <span class="radio-dot"></span>
+              <span class="radio-copy"><strong>Кур'єр по Києву + майстер</strong><span>Доставка товарів та виконання послуг за один візит</span></span>
+            </label>
+          </div>
+          <div class="address-field field">
+            <label>Місто, відділення або адреса</label>
+            <input id="delivery-address" name="deliveryAddress" type="text" autocomplete="street-address" placeholder="Київ, відділення НПМ або вул. Рейтарська, 19" minlength="8" maxlength="180" required>
+          </div>
+          <div class="time-options">
+            <button type="button" class="time-option selected" aria-pressed="true">Завтра, 11:00-14:00</button>
+            <button type="button" class="time-option" aria-pressed="false">Завтра, 15:00-17:00</button>
+            <button type="button" class="time-option" aria-pressed="false">Післязавтра, 10:00-18:00</button>
+          </div>
+        </section>
+
+        <section class="panel payment-panel">
+          <h2 class="panel-title">3. Спосіб оплати</h2>
+          <div class="payment-options">
+            <label class="radio-option selected">
+              <input type="radio" name="payment" value="card" checked>
+              <span class="radio-dot"></span>
+              <span class="radio-copy"><strong>Карткою онлайн (Visa / Apple Pay)</strong><span class="saved-card-hint" id="saved-card-hint"></span></span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="payment" value="cash">
+              <span class="radio-dot"></span>
+              <span class="radio-copy"><strong>Оплата при отриманні</strong></span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel summary">
+        <h2 class="summary-title">Разом</h2>
+        <div class="promo">
+          <div><label for="promo-code">Промокод (KVANT10)</label><input id="promo-code" type="text" placeholder="KVANT10"></div>
+          <button type="button" id="promo-button">OK</button>
+        </div>
+        <p id="promo-status" class="promo-status"></p>
+        <div class="summary-lines">
+          <div class="summary-line"><label>Товари та послуги</label><strong id="summary-subtotal">0 ₴</strong></div>
+          <div class="summary-line"><label>Доставка</label><strong class="free">Безкоштовно</strong></div>
+        </div>
+        <div class="total"><span>До сплати</span><strong id="summary-total">0 ₴</strong></div>
+        <button type="button" class="checkout-button" id="checkout-button">Оформити — 0 ₴</button>
+        <p id="order-status" class="order-status" role="status" aria-live="polite"></p>
+        <div class="guarantee"><span class="shield"></span>Гарантія 24 міс. · Захищена оплата</div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const cartKey = 'kvant-cart';
+    const getItemLimit = (type) => type === 'Послуга' ? 1 : 10;
+    const getCart = () => {
+      const cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+      const normalized = cart
+        .map((item) => ({ ...item, quantity: Math.min(Math.max(Number(item.quantity) || 0, 1), getItemLimit(item.type)) }))
+        .filter((item) => item.quantity > 0);
+      if (JSON.stringify(normalized) !== JSON.stringify(cart)) saveCart(normalized);
+      return normalized;
+    };
+    const saveCart = (cart) => localStorage.setItem(cartKey, JSON.stringify(cart));
+    const formatPrice = (value) => new Intl.NumberFormat('uk-UA').format(value);
+    const escapeHtml = (value) => String(value)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
+
+    const cartItems = document.querySelector('#cart-items');
+    const countLabel = document.querySelector('.cart-heading-title small');
+    const clearCartButton = document.querySelector('.clear-cart');
+    const checkoutButton = document.querySelector('#checkout-button');
+    const promoInput = document.querySelector('#promo-code');
+    const promoStatus = document.querySelector('#promo-status');
+    const orderStatus = document.querySelector('#order-status');
+    let savedProfile = {};
+    try {
+      const profileData = JSON.parse(localStorage.getItem('kvant-profile') || '{}');
+      if (!profileData || typeof profileData !== 'object' || Array.isArray(profileData)) throw new Error('Invalid profile data');
+      savedProfile = profileData;
+    } catch (error) {
+      orderStatus.textContent = `Не вдалося завантажити збережені дані профілю: ${error.message}`;
+      orderStatus.className = 'order-status error';
+    }
+
+    if (typeof savedProfile.name === 'string') document.querySelector('#customer-name').value = savedProfile.name;
+    if (typeof savedProfile.phone === 'string') document.querySelector('#customer-phone').value = savedProfile.phone;
+    const savedAddress = [savedProfile.address, savedProfile.apartment]
+      .filter((part) => typeof part === 'string' && part.trim())
+      .join(', ');
+    if (savedAddress) document.querySelector('#delivery-address').value = savedAddress;
+
+    function selectSavedOption(name, value, allowedValues) {
+      if (!allowedValues.includes(value)) return;
+      document.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+        input.checked = input.value === value;
+        input.closest('.radio-option').classList.toggle('selected', input.checked);
+      });
+    }
+    selectSavedOption('delivery', savedProfile.defaultDelivery, ['nova-poshta', 'courier']);
+    selectSavedOption('payment', savedProfile.defaultPayment, ['card', 'cash']);
+    const savedCardLabels = {
+      'visa-4821':'Visa ···· 4821',
+      'mastercard-9014':'Mastercard ···· 9014'
+    };
+    const savedPaymentSecurity = savedProfile.paymentSecurity && typeof savedProfile.paymentSecurity === 'object'
+      ? savedProfile.paymentSecurity
+      : {};
+    const savedCardLabel = Object.prototype.hasOwnProperty.call(savedCardLabels, savedPaymentSecurity.activeCardId)
+      ? savedCardLabels[savedPaymentSecurity.activeCardId]
+      : savedCardLabels['visa-4821'];
+    const savedCardHint = document.querySelector('#saved-card-hint');
+    function renderSavedCardHint() {
+      const onlinePaymentSelected = document.querySelector('input[name="payment"]:checked').value === 'card';
+      savedCardHint.textContent = `Демо-картка: ${savedCardLabel} · списання коштів недоступне`;
+      savedCardHint.hidden = !onlinePaymentSelected;
+    }
+    renderSavedCardHint();
+    let promoApplied = false;
+    let checkoutProcessing = false;
+    const formOpenedAt = Date.now();
+    let lastSubmitAt = 0;
+
+    function normalizeUkrainianPhone(value) {
+      let digits = String(value).replace(/\D/g, '');
+      if (digits.startsWith('80') && digits.length === 12) digits = `3${digits}`;
+      if (digits.startsWith('0') && digits.length === 10) digits = `38${digits}`;
+      if (!digits.startsWith('380') && digits.length >= 9) digits = `380${digits}`;
+      return digits.length === 12 && digits.startsWith('380') ? `+${digits}` : '';
+    }
+
+    function isPlausibleName(value) {
+      const normalized = value.trim().replace(/\s+/g, ' ');
+      if (normalized.length < 5 || normalized.length > 80) return false;
+      if (!/^[\p{L}'’ -]+$/u.test(normalized)) return false;
+
+      const tokens = normalized
+        .split(/[\s-]+/)
+        .filter(Boolean);
+      if (tokens.length < 2) return false;
+      if (tokens.some((token) => token.length < 2)) return false;
+
+      const lower = normalized.toLocaleLowerCase('uk');
+      const placeholders = [
+        'test', 'тест', 'admin', 'адмін', 'bot', 'бот',
+        'name', 'unknown', 'невідомо', 'anonymous', 'аноним',
+        'qwerty', 'asdf', '0000'
+      ];
+      if (placeholders.some((item) => lower.includes(item))) return false;
+      if (/(.)\1{3}/u.test(normalized)) return false;
+      return true;
+    }
+
+    function isPlausibleAddress(value) {
+      const normalized = value.trim().replace(/\s+/g, ' ');
+      if (normalized.length < 8 || normalized.length > 180) return false;
+      if (!/[\p{L}]/u.test(normalized)) return false;
+      if (/https?:|www\.|[<>]/i.test(normalized)) return false;
+      if (/(test|тест|qwerty|asdf)/i.test(normalized)) return false;
+      if (!/(^|[^\d])\d{1,5}([^\d]|$)/u.test(normalized)) return false;
+      return true;
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      cartItems.innerHTML = '';
+      const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      countLabel.textContent = `${itemCount} поз.`;
+      clearCartButton.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart">Кошик порожній.<br>Поверніться до магазину та додайте товари.</div>';
+      } else {
+        cart.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          const limit = getItemLimit(item.type);
+          const addDisabled = item.quantity >= limit;
+          row.innerHTML = `
+            <div class="item-name">
+              <strong>${escapeHtml(item.type)}</strong> ${escapeHtml(item.name)}
+              <span class="cart-limit${addDisabled ? ' reached' : ''}">${addDisabled ? 'Ліміт досягнуто · ' : ''}${item.quantity}/${limit}</span>
+            </div>
+            <div class="stepper">
+              <button type="button" data-cart-action="remove" data-id="${escapeHtml(item.id)}" aria-label="Зменшити кількість">−</button>
+              <strong>${item.quantity}</strong>
+              <button type="button" data-cart-action="add" data-id="${escapeHtml(item.id)}" aria-label="Збільшити кількість" ${addDisabled ? 'disabled title="Досягнуто ліміт"' : `title="Максимум: ${limit}"`}>＋</button>
+            </div>
+            <div class="item-end"><span>${formatPrice(item.price * item.quantity)} ₴</span><button type="button" class="delete" data-cart-action="delete" data-id="${escapeHtml(item.id)}" aria-label="Видалити"></button></div>`;
+          cartItems.appendChild(row);
+        });
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const discount = promoApplied ? Math.round(total * 0.1) : 0;
+      const payable = Math.max(0, total - discount);
+      const formatted = `${formatPrice(payable)} ₴`;
+      document.querySelector('#summary-subtotal').textContent = `${formatPrice(total)} ₴`;
+      document.querySelector('#summary-total').textContent = formatted;
+      checkoutButton.textContent = `Оформити — ${formatted}`;
+      checkoutButton.disabled = cart.length === 0;
+    }
+
+    cartItems.addEventListener('click', (event) => {
+      const action = event.target.dataset.cartAction;
+      if (!action) return;
+
+      const id = event.target.dataset.id;
+      const cart = getCart();
+      const item = cart.find((entry) => entry.id === id);
+      const limit = item ? getItemLimit(item.type) : 0;
+
+      if (action === 'add' && item && item.quantity < limit) item.quantity += 1;
+      if (action === 'remove' && item) {
+        item.quantity -= 1;
+        if (item.quantity <= 0) cart.splice(cart.indexOf(item), 1);
+      }
+      if (action === 'delete' && item) cart.splice(cart.indexOf(item), 1);
+
+      saveCart(cart);
+      renderCart();
+    });
+
+    document.querySelector('#back-to-store').addEventListener('click', () => {
+      window.location.href = 'Store.page.html';
+    });
+
+    document.querySelectorAll('[data-profile-link]').forEach((button) => {
+      button.addEventListener('click', () => window.location.href = 'Profile.page.html');
+    });
+    document.querySelectorAll('[data-orders-link]').forEach((button) => {
+      button.addEventListener('click', () => window.location.href = 'Orders.page.html');
+    });
+
+    document.querySelector('.clear-cart').addEventListener('click', () => {
+      saveCart([]);
+      promoApplied = false;
+      promoInput.value = '';
+      promoInput.classList.remove('invalid');
+      promoStatus.textContent = '';
+      promoStatus.className = 'promo-status';
+      orderStatus.textContent = '';
+      orderStatus.className = 'order-status';
+      renderCart();
+    });
+
+    document.querySelectorAll('.delivery-options .radio-option').forEach((option) => {
+      option.querySelector('input').addEventListener('change', () => {
+        document.querySelectorAll('.delivery-options .radio-option').forEach((candidate) => {
+          candidate.classList.toggle('selected', candidate.querySelector('input').checked);
+        });
+      });
+    });
+
+    document.querySelectorAll('.payment-options .radio-option').forEach((option) => {
+      option.querySelector('input').addEventListener('change', () => {
+        document.querySelectorAll('.payment-options .radio-option').forEach((candidate) => {
+          candidate.classList.toggle('selected', candidate.querySelector('input').checked);
+        });
+        renderSavedCardHint();
+      });
+    });
+
+    document.querySelectorAll('.time-option').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.time-option').forEach((candidate) => {
+          const selected = candidate === button;
+          candidate.classList.toggle('selected', selected);
+          candidate.setAttribute('aria-pressed', String(selected));
+        });
+      });
+    });
+
+    document.querySelector('#promo-button').addEventListener('click', () => {
+      promoApplied = promoInput.value.trim().toUpperCase() === 'KVANT10';
+      promoInput.classList.toggle('invalid', !promoApplied);
+      promoStatus.className = `promo-status ${promoApplied ? 'success' : 'error'}`;
+      promoStatus.textContent = promoApplied ? 'Знижку 10% застосовано.' : 'Промокод недійсний.';
+      renderCart();
+    });
+
+    ['customer-name', 'customer-phone', 'delivery-address'].forEach((id) => {
+      document.querySelector(`#${id}`).addEventListener('input', (event) => {
+        event.target.classList.remove('invalid');
+        orderStatus.textContent = '';
+        orderStatus.className = 'order-status';
+      });
+    });
+
+    document.querySelector('#customer-phone').addEventListener('blur', (event) => {
+      const normalized = normalizeUkrainianPhone(event.target.value);
+      if (normalized) event.target.value = normalized;
+    });
+
+    checkoutButton.addEventListener('click', () => {
+      if (checkoutProcessing) return;
+
+      const name = document.querySelector('#customer-name');
+      const phone = document.querySelector('#customer-phone');
+      const address = document.querySelector('#delivery-address');
+      const fields = [name, phone, address];
+      const cart = getCart();
+
+      fields.forEach((field) => field.classList.remove('invalid'));
+      if (cart.length === 0) {
+        orderStatus.textContent = 'Додайте хоча б одну позицію до кошика.';
+        orderStatus.className = 'order-status error';
+        return;
+      }
+
+      if (document.querySelector('#company-website').value.trim()) {
+        orderStatus.textContent = 'Не вдалося перевірити дані форми.';
+        orderStatus.className = 'order-status error';
+        return;
+      }
+
+      if (Date.now() - formOpenedAt < 5000) {
+        orderStatus.textContent = 'Будь ласка, перевірте дані перед оформленням.';
+        orderStatus.className = 'order-status error';
+        return;
+      }
+
+      if (Date.now() - lastSubmitAt < 2000) {
+        orderStatus.textContent = 'Повторне оформлення обробляється. Зачекайте кілька секунд.';
+        orderStatus.className = 'order-status error';
+        return;
+      }
+
+      const invalid = [];
+      if (!isPlausibleName(name.value)) invalid.push(name);
+      const normalizedPhone = normalizeUkrainianPhone(phone.value);
+      if (!normalizedPhone) invalid.push(phone);
+      else phone.value = normalizedPhone;
+      if (!isPlausibleAddress(address.value)) invalid.push(address);
+
+      if (invalid.length) {
+        invalid.forEach((field) => field.classList.add('invalid'));
+        invalid[0].focus();
+        orderStatus.textContent = 'Заповніть усі обов’язкові поля правильно.';
+        orderStatus.className = 'order-status error';
+        return;
+      }
+
+      lastSubmitAt = Date.now();
+      checkoutProcessing = true;
+      checkoutButton.disabled = true;
+      checkoutButton.setAttribute('aria-busy', 'true');
+      checkoutButton.className = 'checkout-button processing';
+      checkoutButton.textContent = 'Оформлюємо замовлення';
+      orderStatus.textContent = 'Перевіряємо дані та створюємо замовлення...';
+      orderStatus.className = 'order-status';
+
+      const delivery = document.querySelector('input[name="delivery"]:checked')?.value || 'nova-poshta';
+      const payment = document.querySelector('input[name="payment"]:checked')?.value || 'card';
+      const time = document.querySelector('.time-option.selected')?.textContent.trim() || '';
+      const orderNumber = `KV-${Date.now().toString().slice(-8)}`;
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const discount = promoApplied ? Math.round(total * 0.1) : 0;
+
+      window.setTimeout(() => {
+        localStorage.setItem('kvant-last-order', JSON.stringify({
+          number: orderNumber,
+          items: cart,
+          name: name.value.trim(),
+          phone: phone.value,
+          address: address.value.trim(),
+          delivery,
+          payment,
+          time,
+          subtotal: total,
+          discount,
+          total: total - discount,
+          createdAt: new Date().toISOString()
+        }));
+
+        saveCart([]);
+        promoApplied = false;
+        promoInput.value = '';
+        promoStatus.textContent = '';
+        promoStatus.className = 'promo-status';
+        checkoutProcessing = false;
+        checkoutButton.className = 'checkout-button success';
+        checkoutButton.removeAttribute('aria-busy');
+        checkoutButton.textContent = `Замовлення ${orderNumber} прийнято`;
+        orderStatus.textContent = 'Замовлення оформлено. Ми зв’яжемося з вами.';
+        orderStatus.className = 'order-status success';
+        renderCart();
+        checkoutButton.textContent = `Замовлення ${orderNumber} прийнято`;
+      }, 900);
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
