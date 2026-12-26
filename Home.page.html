@@ -33,6 +33,55 @@
     .welcome-alert__close:focus-visible, .welcome-alert__link:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
     @media (max-width:430px) { .welcome-alert { top:72px; right:10px; } }
 
+    .floating-help {
+      position:fixed;
+      z-index:60;
+      left:24px;
+      bottom:24px;
+      width:58px;
+      height:58px;
+      display:grid;
+      place-items:center;
+      border:0;
+      border-radius:20px;
+      background:#7d1027;
+      color:#fff;
+      box-shadow:0 8px 20px rgba(87,8,26,.28);
+      transition:transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+    }
+    .floating-help:hover { transform:translateY(-2px); background:#650b1e; box-shadow:0 10px 24px rgba(87,8,26,.34); }
+    .floating-help:active { transform:translateY(0) scale(.97); }
+    .floating-help:focus-visible { outline:3px solid #bd7180; outline-offset:3px; }
+    .floating-help svg { width:30px; height:30px; display:block; }
+    @media (max-width:430px) { .floating-help { left:14px; bottom:14px; width:52px; height:52px; border-radius:18px; } }
+    .assistant-panel { position:fixed; z-index:59; left:24px; bottom:94px; width:min(390px,calc(100vw - 48px)); height:min(480px,calc(100vh - 120px)); display:flex; flex-direction:column; overflow:hidden; border:1px solid #dedcd7; border-radius:8px; background:#fff; box-shadow:0 12px 30px rgba(32,33,36,.18); opacity:0; transform:translateY(12px) scale(.98); transform-origin:bottom left; pointer-events:none; transition:opacity .2s ease,transform .2s ease; }
+    .assistant-panel.is-open { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+    .assistant-panel.is-expanded { width:min(520px,calc(100vw - 48px)); height:min(620px,calc(100vh - 48px)); }
+    .assistant-head { height:48px; flex:none; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 8px; background:var(--red); color:#fff; }
+    .assistant-brand { display:flex; align-items:center; gap:6px; margin-right:auto; margin-left:auto; font-size:14px; font-weight:700; }
+    .assistant-brand small { align-self:flex-start; margin:-7px 0 0 -5px; font-size:9px; font-weight:600; }
+    .assistant-head button { width:30px; height:30px; flex:none; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:#fff; font-size:21px; cursor:pointer; }
+    .assistant-head button:hover { background:rgba(255,255,255,.16); }
+    .assistant-head button svg { width:23px; height:23px; }
+    .assistant-messages { flex:1; overflow:auto; padding:18px; }
+    .assistant-message { max-width:88%; margin:0 0 10px; padding:12px 14px; border-radius:7px 13px 13px 13px; background:#f3f2ef; color:var(--ink); font-size:13px; line-height:1.5; }
+    .assistant-message.user { margin-left:auto; border-radius:16px 8px 16px 16px; background:#f6e9ec; }
+    .assistant-result-list { display:grid; gap:8px; margin-top:10px; }
+    .assistant-result { padding:10px; border:1px solid #dedcd7; border-radius:5px; background:#fff; }
+    .assistant-result strong { display:block; margin-bottom:3px; }
+    .assistant-result p { margin:0 0 8px; color:#666; font-size:.9em; }
+    .assistant-result-actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .assistant-result-actions button { min-height:28px; border:0; border-radius:4px; background:var(--red); color:#fff; padding:0 9px; font:inherit; font-size:10px; cursor:pointer; }
+    .assistant-result-actions button.secondary { border:1px solid #dedcd7; background:#fff; color:var(--ink); }
+    .assistant-compose { min-height:64px; flex:none; display:flex; align-items:center; gap:6px; padding:8px; border-top:1px solid #dddfe3; }
+    .assistant-compose button, .assistant-compose label { width:40px; height:40px; flex:none; display:grid; place-items:center; border:0; border-radius:50%; background:#f0f1f2; color:#65696f; cursor:pointer; }
+    .assistant-compose button svg, .assistant-compose label svg { width:22px; height:22px; }
+    .assistant-compose input[type="text"] { height:42px; min-width:0; flex:1; padding:0 12px; border:1px solid #d7dbe1; border-radius:32px; background:#fff; color:#202124; font-size:12px; outline:none; }
+    .assistant-compose input[type="text"]:focus { border-color:var(--red); box-shadow:0 0 0 2px rgba(162,10,39,.12); }
+    .assistant-compose .assistant-send { background:var(--red); color:#fff; }
+    .assistant-compose input[type="file"] { display:none; }
+    @media (max-width:600px) { .assistant-panel { left:10px; bottom:72px; width:min(340px,calc(100vw - 20px)); height:min(410px,calc(100dvh - 88px)); border-radius:8px; } .assistant-panel.is-expanded { width:calc(100vw - 20px); height:calc(100dvh - 20px); left:10px; bottom:10px; } .assistant-head { height:44px; } .assistant-messages { padding:14px; } .assistant-message { font-size:12px; padding:10px 12px; } .assistant-compose { min-height:58px; gap:5px; padding:6px; } .assistant-compose button,.assistant-compose label { width:34px;height:34px; } .assistant-compose input[type="text"] { height:38px; padding-inline:10px; font-size:11px; } }
+
     html { scroll-padding-top:72px; }
     .topbar { position:fixed; top:0; left:0; right:0; z-index:50; width:100%; min-height:64px; height:64px; background:#fff; border-bottom:1px solid #eceae6; display:grid; grid-template-columns:minmax(100px,1fr) auto minmax(170px,1fr); align-items:center; padding:8px var(--page-pad); }
     .brand { display:flex; align-items:center; gap:7px; color:inherit; text-decoration:none; cursor:pointer; }
@@ -143,8 +192,19 @@
     .cta p { margin:0; color:#aaa; font-size:10px; }
     .cta-actions { display:flex; gap:10px; }
     .bundles { padding:24px 0 30px; }
-    .bundle-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--card-gap); }
-    .bundle { min-width:0; overflow:hidden; background:#fff; border:1px solid #dedcd7; border-radius:6px; }
+    .bundle-carousel-frame { position:relative; }
+    .bundle-viewport { overflow:auto hidden; scrollbar-width:none; scroll-behavior:smooth; scroll-snap-type:x mandatory; }
+    .bundle-viewport::-webkit-scrollbar { display:none; }
+    .bundle-grid { display:flex; gap:12px; }
+    .bundle { min-width:0; flex:0 0 calc(33.333333% - 8px); overflow:hidden; background:#fff; border:1px solid #dedcd7; border-radius:6px; scroll-snap-align:start; }
+    .bundle-carousel-control { position:absolute; z-index:2; top:50%; width:36px; height:36px; display:grid; place-items:center; border:1px solid #e3e0db; border-radius:50%; background:#fff; color:var(--red); box-shadow:0 4px 12px rgba(32,33,36,.16); font-size:22px; cursor:pointer; transform:translateY(-50%); }
+    .bundle-carousel-control:hover:not(:disabled) { background:var(--red); color:#fff; }
+    .bundle-carousel-control:disabled { opacity:0; pointer-events:none; }
+    .bundle-carousel-control.prev { left:-12px; }
+    .bundle-carousel-control.next { right:-12px; }
+    .bundle-carousel-control:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+    @media (max-width:850px) { .bundle { flex-basis:calc(50% - 6px); } }
+    @media (prefers-reduced-motion:reduce) { .bundle-viewport { scroll-behavior:auto; } }
     .bundle-image { height:clamp(150px,20vw,190px); position:relative; background:#f1f0ec; }
     .bundle-image img { display:block; width:100%; height:100%; object-fit:cover; }
     .bundle-savings { position:absolute; top:9px; left:9px; padding:4px 7px; border-radius:3px; background:#176c52; color:#fff; font-size:9px; font-weight:700; }
@@ -267,7 +327,7 @@
       .mini-btn { max-width:72px; }
       .limit-label { max-width:78px; }
       .cta-actions { width:100%; }
-      .bundle-grid { grid-template-columns:1fr; }
+      .bundle { flex-basis:84%; }
       .faq { grid-template-columns:1fr; }
       .faq-grid { grid-template-columns:1fr; }
       .footer-inner { align-items:flex-start; flex-direction:column; }
@@ -342,6 +402,9 @@
       <div class="catalog">
         <article class="product" data-id="keychron-k2" data-name="Клавіатура Keychron K2 Pro" data-price="4690" data-type="Товар"><span class="product-tag">Товар</span><div class="product-image"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Механічна клавіатура" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Клавіатура Keychron K2 Pro</div><div class="product-desc">Бездротова 75%, алюмінієвий корпус</div><div class="product-foot"><span class="price">4 690 ₴</span><button class="mini-btn" data-add>В кошик</button></div></div></article>
         <article class="product" data-id="lume-bar" data-name="Лампа Lume Bar" data-price="2850" data-type="Товар"><span class="product-tag">Товар</span><div class="product-image"><img src="https://image.benq.com/is/image/benqco/screenbar-pro-product?$ResponsivePreset$&amp;fmt=png-alpha" alt="Лампа на монітор" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Лампа Lume Bar</div><div class="product-desc">Асиметричне світло без відблисків</div><div class="product-foot"><span class="price">2 850 ₴</span><button class="mini-btn" data-add>В кошик</button></div></div></article>
+        <article class="product" data-id="kvant-view-27" data-name="Монітор KVANT View 27" data-price="10990" data-type="Товар"><span class="product-tag">Товар</span><div class="product-image"><img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Монітор KVANT View 27" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Монітор KVANT View 27</div><div class="product-desc">27″ IPS, роздільна здатність QHD, регулювання нахилу</div><div class="product-foot"><span class="price">10 990 ₴</span><button class="mini-btn" data-add>В кошик</button></div></div></article>
+        <article class="product" data-id="kvant-meet-2k" data-name="Вебкамера KVANT Meet 2K" data-price="2490" data-type="Товар"><span class="product-tag">Товар</span><div class="product-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Вебкамера для відеозв’язку" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Вебкамера KVANT Meet 2K</div><div class="product-desc">Чітке зображення для відеодзвінків, вбудований мікрофон</div><div class="product-foot"><span class="price">2 490 ₴</span><button class="mini-btn" data-add>В кошик</button></div></div></article>
+        <article class="product" data-id="kvant-dock-8" data-name="Док-станція KVANT Dock 8-in-1" data-price="3890" data-type="Товар"><span class="product-tag">Товар</span><div class="product-image"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Док-станція для ноутбука" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Док-станція KVANT Dock 8-in-1</div><div class="product-desc">USB-C хаб для підключення дисплея та периферії</div><div class="product-foot"><span class="price">3 890 ₴</span><button class="mini-btn" data-add>В кошик</button></div></div></article>
         <article class="product" data-id="monitor-calibration" data-name="Калібрування монітора" data-price="1400" data-type="Послуга"><span class="product-tag service">Послуги</span><div class="product-image"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Монітор для калібрування" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Калібрування монітора</div><div class="product-desc">Точні профілі sRGB і P3 з виїздом майстра</div><div class="product-foot"><span class="price">1 400 ₴</span><button class="mini-btn" data-add>Замовити</button></div></div></article>
         <article class="product" data-id="desk-montage" data-name="Кабель-менеджмент столу" data-price="2100" data-type="Послуга"><span class="product-tag service">Послуги</span><div class="product-image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Організоване робоче місце" loading="lazy" decoding="async"></div><div class="product-body"><div class="product-title">Кабель-менеджмент столу</div><div class="product-desc">Прихована прокладка кабелів та монтаж</div><div class="product-foot"><span class="price">2 100 ₴</span><button class="mini-btn" data-add>Замовити</button></div></div></article>
       </div>
@@ -368,15 +431,37 @@
 
     <section class="section bundles" id="bundles">
       <div class="section-head"><div><h2>Готові комплекти з економією</h2><p>Поєднайте техніку з виїздом майстра — дешевше, ніж замовляти окремо.</p></div></div>
-      <div class="bundle-grid">
-        <article class="bundle">
-          <div class="bundle-image"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Органайзер і аксесуари для робочого столу" loading="lazy" decoding="async"><span class="bundle-savings">Економія 550 ₴</span></div>
-          <div class="bundle-body"><h3>Комплект «Фокус і світло»</h3><p>Лампа Lume Bar, органайзер Felt Tray та професійний кабель-менеджмент.</p><div class="bundle-foot"><span class="bundle-price">5 690 ₴ <del>6 240 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
-        </article>
-        <article class="bundle">
-          <div class="bundle-image"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Монітор для калібрування і точного кольору" loading="lazy" decoding="async"><span class="bundle-savings">Економія 500 ₴</span></div>
-          <div class="bundle-body"><h3>Комплект «Точний колір»</h3><p>Хаб Thunderbolt 4 Studio Dock і налаштування монітора колориметром.</p><div class="bundle-foot"><span class="bundle-price">7 100 ₴ <del>7 600 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
-        </article>
+      <div class="bundle-carousel-frame" aria-label="Карусель готових комплектів">
+        <button class="bundle-carousel-control prev" type="button" aria-label="Попередні комплекти" data-bundle-prev disabled>‹</button>
+        <div class="bundle-viewport" id="bundle-viewport">
+          <div class="bundle-grid" id="bundle-track">
+            <article class="bundle">
+              <div class="bundle-image"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Аксесуари для робочого столу" loading="lazy" decoding="async"><span class="bundle-savings">Економія 550 ₴</span></div>
+              <div class="bundle-body"><h3>Комплект «Фокус і світло»</h3><p>Лампа Lume Bar, органайзер Felt Tray та кабель-менеджмент.</p><div class="bundle-foot"><span class="bundle-price">5 690 ₴ <del>6 240 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+            </article>
+            <article class="bundle">
+              <div class="bundle-image"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Монітор для роботи з кольором" loading="lazy" decoding="async"><span class="bundle-savings">Економія 500 ₴</span></div>
+              <div class="bundle-body"><h3>Комплект «Точний колір»</h3><p>Хаб Thunderbolt 4 Studio Dock і калібрування монітора.</p><div class="bundle-foot"><span class="bundle-price">7 100 ₴ <del>7 600 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+            </article>
+            <article class="bundle">
+              <div class="bundle-image"><img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Монітор і обладнання робочого місця" loading="lazy" decoding="async"><span class="bundle-savings">Економія 790 ₴</span></div>
+              <div class="bundle-body"><h3>Комплект «Старт робочого місця»</h3><p>Монітор KVANT View 27 і клавіатура Keychron K2 Pro.</p><div class="bundle-foot"><span class="bundle-price">14 890 ₴ <del>15 680 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+            </article>
+            <article class="bundle">
+              <div class="bundle-image"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Камера для відеозустрічей" loading="lazy" decoding="async"><span class="bundle-savings">Економія 350 ₴</span></div>
+              <div class="bundle-body"><h3>Комплект «Відеозустрічі»</h3><p>Вебкамера KVANT Meet 2K та лампа Lume Bar.</p><div class="bundle-foot"><span class="bundle-price">4 990 ₴ <del>5 340 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+            </article>
+            <article class="bundle">
+              <div class="bundle-image"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Компактні пристрої для підключення" loading="lazy" decoding="async"><span class="bundle-savings">Економія 300 ₴</span></div>
+              <div class="bundle-body"><h3>Комплект «Підключення 8-в-1»</h3><p>Док-станція KVANT Dock 8-in-1 і кабель-менеджмент столу.</p><div class="bundle-foot"><span class="bundle-price">5 690 ₴ <del>5 990 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+            </article>
+            <article class="bundle">
+              <div class="bundle-image"><img src="https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Ергономічне робоче місце" loading="lazy" decoding="async"><span class="bundle-savings">Економія 400 ₴</span></div>
+              <div class="bundle-body"><h3>Комплект «Комфорт за столом»</h3><p>Клавіатура Keychron K2 Pro, лампа Lume Bar і налаштування робочого місця.</p><div class="bundle-foot"><span class="bundle-price">8 740 ₴ <del>9 340 ₴</del></span><button type="button" data-go-store>Обрати комплект</button></div></div>
+            </article>
+          </div>
+        </div>
+        <button class="bundle-carousel-control next" type="button" aria-label="Наступні комплекти" data-bundle-next>›</button>
       </div>
     </section>
 
@@ -401,8 +486,176 @@
       </nav>
     </div>
   </footer>
+  <section class="assistant-panel" id="assistant-panel" aria-label="Помічник KVANT" aria-hidden="true">
+    <header class="assistant-head">
+      <button type="button" data-assistant-expand aria-label="Розгорнути вікно"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-8 8M10 20H4v-6M4 20l8-8"/></svg></button>
+      <div class="assistant-brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 2 1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8L10 2Zm10 10 1.2 3.3 3.3 1.2-3.3 1.2L20 21l-1.2-3.3-3.3-1.2 3.3-1.2L20 12Zm-9 8 .9 2.1L14 23l-2.1.9L11 26l-.9-2.1L8 23l2.1-.9L11 20Z"/></svg><span>KVANT AI</span><small>beta</small></div>
+      <button type="button" data-assistant-reset aria-label="Почати спочатку">↻</button>
+      <button type="button" data-assistant-close aria-label="Закрити">×</button>
+    </header>
+    <div class="assistant-messages" id="assistant-messages" aria-live="polite"><p class="assistant-message">Вітаю! Я — помічник KVANT. Допоможу зорієнтуватися в товарах і послугах. Що вас цікавить?</p></div>
+    <form class="assistant-compose" id="assistant-compose">
+      <label for="assistant-file" aria-label="Додати файл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 11.5-8.4 8.4a5 5 0 0 1-7.1-7.1l9.2-9.2a3.5 3.5 0 0 1 5 5l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></label><input id="assistant-file" type="file">
+      <button type="button" aria-label="Голосове введення"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></button>
+      <input id="assistant-input" type="text" placeholder="Запитайте або додайте файл..." autocomplete="off">
+      <button class="assistant-send" type="submit" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" stroke-linejoin="round"/></svg></button>
+    </form>
+  </section>
+  <button class="floating-help" type="button" aria-label="Відкрити помічника" title="Помічник KVANT" aria-controls="assistant-panel" aria-expanded="false">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+      <path d="M6 7.5h15a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-5.5 4v-4H6a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="m24 2 .9 3.1L28 6l-3.1.9L24 10l-.9-3.1L20 6l3.1-.9L24 2Zm4 11 .6 2.1 2.1.6-2.1.6L28 18.4l-.6-2.1-2.1-.6 2.1-.6L28 13Z" fill="currentColor"/>
+    </svg>
+  </button>
   <script>
     const welcomeAlert = document.getElementById('welcome-alert');
+    const assistantPanel = document.getElementById('assistant-panel');
+    const assistantToggle = document.querySelector('.floating-help');
+    const assistantMessages = document.getElementById('assistant-messages');
+    const assistantInput = document.getElementById('assistant-input');
+    const assistantGreeting = assistantMessages.innerHTML;
+    function setAssistantOpen(open) {
+      assistantPanel.classList.toggle('is-open', open);
+      assistantPanel.setAttribute('aria-hidden', String(!open));
+      assistantToggle.setAttribute('aria-expanded', String(open));
+      if (open) assistantInput.focus();
+    }
+    assistantToggle.addEventListener('click', (event) => { event.preventDefault(); setAssistantOpen(!assistantPanel.classList.contains('is-open')); });
+    assistantPanel.querySelector('[data-assistant-close]').addEventListener('click', () => setAssistantOpen(false));
+    assistantPanel.querySelector('[data-assistant-expand]').addEventListener('click', (event) => {
+      const expanded = assistantPanel.classList.toggle('is-expanded');
+      event.currentTarget.setAttribute('aria-label', expanded ? 'Згорнути вікно' : 'Розгорнути вікно');
+    });
+    assistantPanel.querySelector('[data-assistant-reset]').addEventListener('click', () => {
+      assistantMessages.innerHTML = assistantGreeting;
+      assistantInput.value = '';
+      assistantContextItems = [];
+      assistantMessages.scrollTop = 0;
+    });
+    function getAssistantCatalog() {
+      return [...document.querySelectorAll('.product[data-id]')].map((element) => ({
+        element,
+        id: element.dataset.id,
+        name: element.dataset.name || element.querySelector('.product-title')?.textContent.trim() || '',
+        description: element.querySelector('.product-desc')?.textContent.trim() || '',
+        type: element.dataset.type || 'Товар',
+        price: Number(element.dataset.price) || 0
+      }));
+    }
+    let assistantContextItems = [];
+    function answerCatalogQuestion(question) {
+      const query = question.toLocaleLowerCase('uk-UA').replace(/[’']/g, '').replace(/ё/g, 'е');
+      const catalog = getAssistantCatalog();
+      const isServiceQuestion = /послуг|сервіс|сервис|майстр|калібру|калибров|кабел|монтаж/.test(query);
+      const isProductQuestion = /товар|каталог|асортимент|що є|що прода|які є/.test(query);
+      const rejectsService = /не\s+(?:послуг\w*|сервіс\w*|сервис\w*)/.test(query);
+      const isProductIntent = /нов(?:ий|а|е|і)\s+|(?:купити|купить|придбати|куплю|шукаю|ищу)|монітор|монитор|клавіатур|клавиатур|ламп|пристрій|устройств|девайс/.test(query) || isProductQuestion;
+      const wantsProduct = isProductIntent && (!isServiceQuestion || rejectsService);
+      if (/^(привіт|вітаю|добр(ий|ого) (день|ранок|вечір)|hello|hi)\b/.test(query.trim())) {
+        return { text:'Вітаю! Допоможу підібрати товар або послугу KVANT. Напишіть, що хочете облаштувати, які характеристики важливі чи який бюджет маєте.', items:[] };
+      }
+      if (/достав|виїзд|доставка|привез/.test(query)) {
+        return { text:'У KVANT є доставка замовлень, а майстер може приїхати для монтажу й налаштування техніки. Точні умови для вашого замовлення можна узгодити під час оформлення.', items:[] };
+      }
+      if (/гарант/.test(query)) {
+        return { text:'На сайті вказана офіційна гарантія 24 місяці на пристрої та виконані сервісні роботи.', items:[] };
+      }
+      if (/оформ|замов|кошик|записат/.test(query) && !isServiceQuestion && !isProductQuestion) {
+        return { text:'Товари можна додати до кошика з картки в каталозі. Для послуги натисніть «Замовити» — відкриється сторінка запису до майстра.', items:[] };
+      }
+      if (assistantContextItems.length && /дешевш|дорожч|порівн|ще варіант|інші варіант/.test(query)) {
+        const previous = assistantContextItems;
+        const referencePrice = Math.max(...previous.map((item) => item.price));
+        const referenceType = previous[0].type;
+        let alternatives = catalog.filter((item) => item.type === referenceType);
+        if (/дешевш/.test(query)) alternatives = alternatives.filter((item) => item.price < referencePrice).sort((a,b) => a.price-b.price).slice(0,3);
+        else if (/дорожч/.test(query)) alternatives = alternatives.filter((item) => item.price > referencePrice).sort((a,b) => a.price-b.price).slice(0,3);
+        else alternatives = [...previous];
+        if (!alternatives.length) return { text:/дешевш/.test(query) ? 'У каталозі немає дешевшого варіанта серед доступних позицій.' : 'Поки не знайшов інших відповідних варіантів. Можна уточнити характеристики або бюджет.', items:[] };
+        return { text:/порівн/.test(query) ? 'Порівняймо ці варіанти за ціною та описом:' : 'Ось варіанти для порівняння:', items:alternatives };
+      }
+
+      const ignored = new Set(['я','мені','мне','потрібен','потрібна','потрібно','нужен','нужна','нужно','шукаю','ищу','хочу','будь','ласка','пожалуйста','для','або','или','чи','щоб','який','яка','яке','які','есть','є','ціна','ціну','скільки','сколько','коштує','стоит','купити','купить','обрати','выбрать','порадь','порадьте','посоветуй','про','товар','товари','товара','послугу','послуги','сервіс','сервис','каталог','асортимент','підкажи','подскажи','потрібно','можна','могу','хотів','хотіла','просто','найкращий','кращий']);
+      const aliases = { клавиатура:'клавіатур', клавіатура:'клавіатур', клавиатуру:'клавіатур', клавіатуру:'клавіатур', лампу:'ламп', лампа:'ламп', лампы:'ламп', свет:'світ', света:'світ', світло:'світ', монитор:'монітор', монитора:'монітор', монітор:'монітор', услуга:'послуг', услуги:'послуг', услугу:'послуг', послуга:'послуг', калибровка:'калібру', калибровку:'калібру', кабельменеджмент:'кабел', провода:'кабел', кабель:'кабел', провід:'кабел', клавіатурою:'клавіатур', ціна:'ціна' };
+      const tokens = query.split(/[^\p{L}\p{N}-]+/u).filter((term) => term.length > 2 && !ignored.has(term)).map((term) => aliases[term] || term);
+      const budget = query.match(/(?:до|не дорожче|бюджет(?:ом)?\s*до)\s*(\d[\d\s]*)/);
+      const intentOnly = tokens.length === 0 || (isServiceQuestion && tokens.every((term) => ['послуг','майстер','калібру','кабел','монтаж'].some((base) => term.startsWith(base)))) || (isProductQuestion && tokens.every((term) => ['товар','каталог','асортимент'].some((base) => term.startsWith(base))));
+      let ranked;
+      if (intentOnly && isServiceQuestion) ranked = catalog.filter((item) => item.type === 'Послуга').map((item) => ({ ...item, score:1 }));
+      else if (intentOnly && isProductQuestion) ranked = catalog.filter((item) => item.type !== 'Послуга').map((item) => ({ ...item, score:1 }));
+      else ranked = catalog.map((item) => {
+        const nameTokens = `${item.name} ${item.name}`.toLocaleLowerCase('uk-UA').split(/[^\p{L}\p{N}-]+/u);
+        const searchableTokens = `${item.name} ${item.description} ${item.type}`.toLocaleLowerCase('uk-UA').split(/[^\p{L}\p{N}-]+/u);
+        const score = tokens.reduce((total, term) => {
+          const foundInName = nameTokens.some((word) => word.startsWith(term) || term.startsWith(word));
+          const foundAnywhere = searchableTokens.some((word) => word.startsWith(term) || term.startsWith(word));
+          return total + (foundInName ? 4 : foundAnywhere ? 1 : 0);
+        }, 0);
+        return { ...item, score };
+      }).filter((item) => item.score > 0 && (!budget || item.price <= Number(budget[1].replace(/\s/g,'')))).sort((a,b) => b.score-a.score || a.price-b.price).slice(0,3);
+
+      if (wantsProduct && !intentOnly) ranked = ranked.filter((item) => item.type !== 'Послуга');
+      else if (isServiceQuestion && !intentOnly) ranked = ranked.filter((item) => item.type === 'Послуга');
+      if (!ranked.length) {
+        if (wantsProduct && /монітор|монитор/.test(query)) {
+          return { text:'Зараз моніторів у каталозі KVANT немає.', items:[] };
+        }
+        const hint = budget ? 'Не знайшов збігу в цьому бюджеті. Можна підняти межу або описати, які характеристики важливі.' : wantsProduct ? 'У каталозі KVANT зараз немає моніторів як товару. Із пристроїв є клавіатура Keychron K2 Pro та лампа Lume Bar.' : isServiceQuestion ? 'Наразі в каталозі є калібрування монітора та кабель-менеджмент столу.' : 'Уточніть тип техніки, задачу або бюджет — наприклад: «лампа без відблисків» чи «налаштувати монітор».';
+        return { text:`Не знайшов відповідної позиції за цим описом. ${hint}`, items:[] };
+      }
+      const heading = intentOnly ? (isServiceQuestion ? 'Ось послуги KVANT:' : 'Ось товари в каталозі:') : ranked.length > 1 ? 'Знайшов кілька відповідних варіантів:' : 'Ось відповідний варіант:';
+      return { text:heading, items:ranked };
+    }
+    function appendAssistantReply(answer) {
+      assistantContextItems = answer.items || [];
+      const reply = document.createElement('div');
+      reply.className = 'assistant-message';
+      const text = document.createElement('div');
+      text.textContent = answer.text;
+      reply.appendChild(text);
+      if (answer.items.length) {
+        const list = document.createElement('div');
+        list.className = 'assistant-result-list';
+        answer.items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'assistant-result';
+          const title = document.createElement('strong');
+          title.textContent = `${item.name} · ${new Intl.NumberFormat('uk-UA').format(item.price)} ₴`;
+          const description = document.createElement('p');
+          description.textContent = item.description;
+          const actions = document.createElement('div');
+          actions.className = 'assistant-result-actions';
+          const details = document.createElement('button');
+          details.type = 'button'; details.className = 'secondary'; details.textContent = 'Детальніше';
+          details.addEventListener('click', () => { setAssistantOpen(false); item.element.scrollIntoView({ behavior:'smooth', block:'center' }); item.element.focus?.(); });
+          const action = document.createElement('button');
+          action.type = 'button'; action.textContent = item.type === 'Послуга' ? 'Записатися' : 'У кошик';
+          action.addEventListener('click', () => item.element.querySelector('[data-add]')?.click());
+          actions.append(details, action);
+          card.append(title, description, actions);
+          list.appendChild(card);
+        });
+        reply.appendChild(list);
+      }
+      assistantMessages.appendChild(reply);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+    assistantPanel.querySelector('#assistant-compose').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = assistantInput.value.trim();
+      if (!text) return;
+      const message = document.createElement('p');
+      message.className = 'assistant-message user';
+      message.textContent = text;
+      assistantMessages.appendChild(message);
+      appendAssistantReply(answerCatalogQuestion(text));
+      assistantInput.value = '';
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    });
+    document.getElementById('assistant-file').addEventListener('change', (event) => {
+      const file = event.currentTarget.files[0];
+      if (file) assistantInput.value = file.name;
+    });
     const closeWelcomeAlert = () => {
       welcomeAlert.classList.remove('is-visible');
       welcomeAlert.setAttribute('aria-hidden', 'true');
@@ -589,6 +842,27 @@
     document.querySelectorAll('[data-go-store]').forEach((button) => {
       button.addEventListener('click', () => window.location.href = 'Store.page.html');
     });
+
+    const bundleViewport = document.getElementById('bundle-viewport');
+    const bundleTrack = document.getElementById('bundle-track');
+    const bundlePrev = document.querySelector('[data-bundle-prev]');
+    const bundleNext = document.querySelector('[data-bundle-next]');
+    function updateBundleControls() {
+      const maxScroll = bundleViewport.scrollWidth - bundleViewport.clientWidth;
+      bundlePrev.disabled = bundleViewport.scrollLeft <= 2;
+      bundleNext.disabled = bundleViewport.scrollLeft >= maxScroll - 2;
+    }
+    function scrollBundleTrack(direction) {
+      const firstBundle = bundleTrack.querySelector('.bundle');
+      const gap = Number.parseFloat(getComputedStyle(bundleTrack).columnGap) || 0;
+      const step = firstBundle.getBoundingClientRect().width + gap;
+      bundleViewport.scrollBy({ left: direction * step, behavior:'smooth' });
+    }
+    bundlePrev.addEventListener('click', () => scrollBundleTrack(-1));
+    bundleNext.addEventListener('click', () => scrollBundleTrack(1));
+    bundleViewport.addEventListener('scroll', updateBundleControls, { passive:true });
+    window.addEventListener('resize', updateBundleControls);
+    updateBundleControls();
 
     document.querySelectorAll('[data-orders-link]').forEach((link) => {
       link.addEventListener('click', (event) => {
