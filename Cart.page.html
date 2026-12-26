@@ -749,7 +749,36 @@
       .brand-name { display:none; }
       .brand { justify-self:center; }
     }
-  </style>
+    /* New Year experience */
+    :root { --holiday-green:#153d32; --holiday-green-deep:#0e2e26; --holiday-gold:#c9aa61; --holiday-cream:#f8f7f1; }
+    body { background-color:var(--holiday-cream); background-image:radial-gradient(circle at 8% 22%,rgba(201,170,97,.10) 0 1px,transparent 1.7px),radial-gradient(circle at 76% 68%,rgba(21,61,50,.05) 0 1px,transparent 1.7px); background-size:190px 210px,250px 260px; }
+    .topbar { background:rgba(255,255,255,.94); color:#202124; border-bottom:1px solid #e8e1cf; box-shadow:0 8px 26px rgba(20,42,34,.06); backdrop-filter:blur(14px); }
+    .topbar .brand-mark, .brand-mark { background:linear-gradient(145deg,#1b5948,var(--holiday-green-deep)); color:#fff; border-radius:7px; box-shadow:0 4px 12px rgba(21,61,50,.18); }
+    .topbar .brand-name, .topbar .nav a, .topbar .back-link, .topbar .orders-link { color:#303a35; }
+    .topbar .nav a { transition:color .18s ease; }
+    .topbar .nav a:hover, .topbar .back-link:hover, .topbar .orders-link:hover { color:var(--holiday-green); }
+    .topbar .account-link { border-color:#e4dfd2; background:#fff; color:#303a35; border-radius:8px; }
+    .topbar .cart { background:linear-gradient(135deg,#1b5948,var(--holiday-green)); color:#fff; border-radius:8px; box-shadow:0 5px 14px rgba(21,61,50,.18); }
+    .holiday-label { width:max-content; max-width:100%; display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid rgba(201,170,97,.44); border-radius:999px; background:rgba(201,170,97,.12); color:#8d7131; font:700 9px/1.2 "Segoe UI",Arial,sans-serif; letter-spacing:.12em; }
+    .holiday-label::before { content:"✦"; color:var(--holiday-gold); font-size:13px; }
+    .hero-wrap { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 77% 42%,rgba(201,170,97,.20),transparent 28%),radial-gradient(ellipse at 12% 100%,rgba(54,117,92,.3),transparent 38%),linear-gradient(130deg,#123a31 0%,#0e2e26 62%,#153d32 100%); color:#fff; }
+    .hero-wrap::after { content:"✦   ·   ✧       ·       ✦"; position:absolute; z-index:-1; top:13%; right:7%; color:rgba(255,232,176,.42); font-size:clamp(18px,3vw,34px); letter-spacing:clamp(12px,3vw,36px); pointer-events:none; }
+    .hero { position:relative; z-index:1; }
+    .hero-copy .holiday-label { margin-bottom:12px; border-color:rgba(228,198,122,.35); background:rgba(255,255,255,.08); color:#f0dca8; }
+    .hero-copy .eyebrow { border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.08); color:#d9e3dc; }
+    .hero-copy h1 { color:#fff; }
+    .hero-copy .lead { color:rgba(244,247,244,.76); }
+    .hero-copy .stat strong { color:#f0dca8; }
+    .hero-copy .stat span { color:rgba(244,247,244,.68); }
+    .hero-card { border:1px solid rgba(255,255,255,.45); border-radius:16px; box-shadow:0 24px 64px rgba(0,0,0,.24); }
+    .hero-card img { border-radius:15px 15px 0 0; }
+    .hero-card-caption { background:#fffdf8; }
+    .product, .feature, .review, .bundle, .panel, .auth-card, .info-card, .support, .builder-panel, .custom-product-panel { border-color:#e7dfca; border-radius:12px; box-shadow:0 8px 24px rgba(38,50,42,.045); }
+    .btn.primary, .mini-btn, .filter.active, .tab.active, .submit, .add-product-button, .bundle-foot button { background:var(--holiday-green); color:#fff; }
+    .btn.primary:hover, .mini-btn:hover, .submit:hover, .add-product-button:hover, .bundle-foot button:hover { background:var(--holiday-green-deep); }
+    :is(button,a,input,select,textarea):focus-visible { outline-color:var(--holiday-gold); }
+    @media(max-width:700px) { .hero-wrap::after { top:5%; right:3%; } .hero-copy .holiday-label { margin-bottom:8px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }</style>
   <script src="Auth.js" data-require-auth data-return-to="Cart.page.html" data-auth-reason="Увійдіть, щоб переглянути кошик і оформити замовлення."></script>
   <script src="Language.js" defer></script>
 </head>
